@@ -20,7 +20,7 @@
     }
     body { background: var(--white); color: var(--grey-txt); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 0 80px; height: 72px; border-bottom: var(--rule); }
-    .nav-logo { font-family: var(--font-serif); font-weight: 500; font-size: 17px; letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase; }
+    .nav-logo { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: 0.28em; color: var(--navy); text-decoration: none; text-transform: uppercase; transition: color 0.4s ease; opacity: 1; }
     .nav-links { display: flex; gap: 44px; list-style: none; }
     .nav-links a { font-family: var(--font-sans); font-size: 11px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: #3A3A3A; text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--navy); }
@@ -119,34 +119,44 @@
       .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
       .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
     }
-  </style>
+  
+    /* LANG SWITCHER */
+    .lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 32px; }
+    .lang-btn { background: none; border: none; cursor: pointer; padding: 5px 7px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(10,22,40,0.35); transition: color 0.2s; }
+    .lang-btn.active { color: var(--navy); border-bottom: 1px solid var(--bordeaux); }
+    .nav-right { display: flex; align-items: center; }
+</style>
 </head>
 <body>
 
   <nav>
     <a href="../index.html" class="nav-logo">Africand</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="../approach.html">Approach</a></li>
-      <li><a href="../services.html">Services</a></li>
-      <li><a href="../projects.html">Projects</a></li>
-      <li><a href="../team.html">Team</a></li>
-      <li><a href="../insights.html">Insights</a></li>
-      <li><a href="../careers.html">Careers</a></li>
-      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="../approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+      <li><a href="../services.html" data-en="Services" data-fr="Services">Services</a></li>
+      <li><a href="../projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+      <li><a href="../team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+      <li><a href="../insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+      <li><a href="../careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+      <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
     </ul>
     <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+    </div>
   </nav>
 
-  <a href="../careers.html" class="back-link">&#8592; &nbsp; All Positions</a>
+  <a href="../careers.html" class="back-link"><span data-en="&#8592; &nbsp; All Positions" data-fr="&#8592; &nbsp; Tous les Postes">&#8592; &nbsp; All Positions</span></a>
 
   <header class="job-header">
-    <p class="job-tag">Research</p>
-    <h1 class="job-title">Sector Intelligence<br>Analyst</h1>
+    <p class="job-tag" data-en="Research" data-fr="Recherche">Research</p>
+    <h1 class="job-title" data-en="Sector Intelligence<br>Analyst" data-fr="Analyste en Intelligence<br>Sectorielle">Sector Intelligence<br>Analyst</h1>
     <div class="job-meta">
-      <div class="meta-item"><span class="meta-label">Location</span><span class="meta-value">Abidjan, Côte d'Ivoire</span></div>
-      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Full-time</span></div>
-      <div class="meta-item"><span class="meta-label">Level</span><span class="meta-value">Junior · 0–3 years</span></div>
-      <div class="meta-item"><span class="meta-label">Start</span><span class="meta-value">October 2026</span></div>
+      <div class="meta-item"><span class="meta-label" data-en="Location" data-fr="Lieu">Location</span><span class="meta-value">Abidjan, Côte d'Ivoire</span></div>
+      <div class="meta-item"><span class="meta-label" data-en="Type" data-fr="Type">Type</span><span class="meta-value" data-en="Full-time" data-fr="Temps plein">Full-time</span></div>
+      <div class="meta-item"><span class="meta-label" data-en="Level" data-fr="Niveau">Level</span><span class="meta-value" data-en="Junior · 0–3 years" data-fr="Junior · 0–3 ans">Junior · 0–3 years</span></div>
+      <div class="meta-item"><span class="meta-label" data-en="Start" data-fr="Début">Start</span><span class="meta-value">October 2026</span></div>
     </div>
   </header>
 
@@ -154,14 +164,14 @@
     <div class="job-description">
 
       <div class="desc-section" id="ds1">
-        <h2 class="desc-section-title">The Role</h2>
+        <h2 class="desc-section-title" data-en="The Role" data-fr="Le Poste">The Role</h2>
         <p class="desc-body">
           As a Sector Intelligence Analyst, you will be responsible for producing Africand's proprietary research on West African agro-industrial financing markets. You will author market notes, sector reports, and data analyses that inform both our advisory work and our public Insights publications. Your output will be read by DFIs, institutional investors, and sector leaders across the region.
         </p>
       </div>
 
       <div class="desc-section" id="ds2">
-        <h2 class="desc-section-title">Responsibilities</h2>
+        <h2 class="desc-section-title" data-en="Responsibilities" data-fr="Vos Missions">Responsibilities</h2>
         <ul class="desc-list">
           <li>Produce monthly and quarterly sector notes on West African agro-industry financing trends</li>
           <li>Build and maintain proprietary databases on DFI activity, commodity prices, and value chain data</li>
@@ -173,7 +183,7 @@
       </div>
 
       <div class="desc-section" id="ds3">
-        <h2 class="desc-section-title">Profile</h2>
+        <h2 class="desc-section-title" data-en="Profile" data-fr="Ce que Nous Recherchons">Profile</h2>
         <ul class="desc-list">
           <li>Degree in Economics, Agronomy, Development Studies, Finance, or a related discipline</li>
           <li>Strong research and writing skills, you can turn raw data into a clear, publishable narrative</li>
@@ -185,7 +195,7 @@
       </div>
 
       <div class="desc-section" id="ds4">
-        <h2 class="desc-section-title">What We Offer</h2>
+        <h2 class="desc-section-title" data-en="What We Offer" data-fr="Ce que Vous Obtiendrez">What We Offer</h2>
         <ul class="desc-list">
           <li>A unique research platform at the intersection of finance and West African agriculture</li>
           <li>Your work published and distributed to a professional audience across the region</li>
@@ -199,8 +209,8 @@
 
     <aside class="form-panel">
       <div id="formWrap">
-        <h2 class="form-title">Apply for this role</h2>
-        <p class="form-sub">Send your application directly. We review every submission and respond within 10 business days.</p>
+        <h2 class="form-title" data-en="Apply for this role" data-fr="Postuler pour ce poste">Apply for this role</h2>
+        <p class="form-sub" data-en="Send your application directly. We review every submission and respond within 10 business days." data-fr="Envoyez votre candidature directement. Nous examinons chaque dossier et répondons dans les 10 jours ouvrables.">Send your application directly. We review every submission and respond within 10 business days.</p>
         <form id="applyForm" novalidate>
           <div class="form-group">
             <label class="form-label" for="fullName">Full Name *</label>
@@ -219,7 +229,7 @@
             <input class="form-input" type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/yourprofile" />
           </div>
           <div class="file-upload-group">
-            <label class="file-upload-label">Curriculum Vitae (CV) *</label>
+            <label class="file-upload-label" data-en="Curriculum Vitae (CV) *" data-fr="Votre CV *">Curriculum Vitae (CV) *</label>
             <div class="file-upload-box" id="cvBox">
               <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" required />
 
@@ -229,7 +239,7 @@
             <p class="file-hint">PDF, DOC or DOCX · Max 5 MB</p>
           </div>
           <div class="file-upload-group">
-            <label class="file-upload-label">Cover Letter *</label>
+            <label class="file-upload-label" data-en="Cover Letter *" data-fr="Lettre de Motivation *">Cover Letter *</label>
             <div class="file-upload-box" id="clBox">
               <input type="file" id="clFile" name="clFile" accept=".pdf,.doc,.docx" required />
 
@@ -242,13 +252,13 @@
             <label class="form-label" for="message">Additional Message</label>
             <textarea class="form-textarea" id="message" name="message" placeholder="Anything you'd like to add…"></textarea>
           </div>
-          <button type="submit" class="form-submit">Submit Application &nbsp;&#8594;</button>
+          <button type="submit" class="form-submit" data-en="Submit Application" data-fr="Soumettre ma Candidature">Submit Application &nbsp;&#8594;</button>
         </form>
       </div>
       <div class="form-success" id="successMsg">
         <div class="success-icon">&#10003;</div>
-        <h3 class="success-title">Application received.</h3>
-        <p class="success-body">Thank you for your interest in joining Africand Consulting. We will review your file and be in touch within 10 business days.</p>
+        <h3 class="success-title" data-en="Application received." data-fr="Candidature reçue.">Application received.</h3>
+        <p class="success-body" data-en="Thank you for your interest in joining Africand Consulting. We will review your file and be in touch within 10 business days." data-fr="Merci de votre intérêt pour Africand Consulting. Nous examinerons votre dossier et prendrons contact avec vous dans les 10 jours ouvrables.">Thank you for your interest in joining Africand Consulting. We will review your file and be in touch within 10 business days.</p>
       </div>
     </aside>
   </div>
@@ -257,51 +267,66 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <p class="footer-logo">Africand Consulting</p>
-        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-tagline" data-en="Financial &amp; Strategic Advisory · Abidjan" data-fr="Conseil Financier &amp; Strat&#233;gique · Abidjan">Financial &amp; Strategic Advisory · Abidjan</p>
         <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
       </div>
       <div class="footer-nav-col">
-        <p class="footer-col-label">Navigation</p>
+        <p class="footer-col-label" data-en="Navigation" data-fr="Navigation">Navigation</p>
         <ul class="footer-links">
-          <li><a href="../approach.html">Approach</a></li>
-          <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../services.html">Services</a></li>
-          <li><a href="../team.html">Team</a></li>
-          <li><a href="../insights.html">Insights</a></li>
-          <li><a href="../careers.html">Careers</a></li>
-          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+          <li><a href="../projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+          <li><a href="../services.html" data-en="Services" data-fr="Services">Services</a></li>
+          <li><a href="../team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+          <li><a href="../insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+          <li><a href="../careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+          <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-addr-col">
-        <p class="footer-col-label">Addresses</p>
+        <p class="footer-col-label" data-en="Addresses" data-fr="Adresses">Addresses</p>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-label" data-en="Operational Headquarters" data-fr="Si&#232;ge Op&#233;rationnel">Operational Headquarters</p>
           <p class="footer-addr-value">
             Cocody Djorobité, CIE Base<br>
             Corner of Salaï Boua Koffi Konan Street<br>
             &amp; Bernadette Tahet Street<br>
             Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+          <p class="footer-addr-note" data-en="Project coordination and advisory activities." data-fr="Coordination de projets et activit&#233;s de conseil.">Project coordination and advisory activities.</p>
         </div>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-label" data-en="Institutional Address" data-fr="Adresse Institutionnelle">Institutional Address</p>
           <p class="footer-addr-value">
             XL Building, 6th &amp; 7th Floor<br>
             Republic Boulevard<br>
             Plateau, Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+          <p class="footer-addr-note" data-en="Institutional and commercial correspondence." data-fr="Correspondance institutionnelle et commerciale.">Institutional and commercial correspondence.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-copy" data-en="© 2025 Africand Consulting. All rights reserved." data-fr="© 2025 Africand Consulting. Tous droits r&#233;serv&#233;s.">© 2025 Africand Consulting. All rights reserved.</p>
       <p class="footer-legal">contact@africand.com</p>
     </div>
   </footer>
 
   <script>
+    // Language switcher
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+    (function() {
+      var saved = localStorage.getItem('lang') || 'en';
+      if (saved === 'fr') setLang('fr');
+    })();
+
     document.getElementById('burger').addEventListener('click', function() { document.getElementById('navLinks').classList.toggle('open'); });
     function setupFileUpload(inputId, boxId, nameId) {
       var input = document.getElementById(inputId), box = document.getElementById(boxId), nameEl = document.getElementById(nameId);

@@ -31,8 +31,8 @@
       border-bottom: var(--rule);
     }
     .nav-logo {
-      font-family: var(--font-serif); font-weight: 500; font-size: 17px;
-      letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase;
+      font-family: var(--font-serif); font-weight: 600; font-size: 22px;
+      letter-spacing: 0.28em; color: var(--navy); text-decoration: none; text-transform: uppercase;
     }
     .nav-links { display: flex; gap: 44px; list-style: none; }
     .nav-links a {
@@ -277,7 +277,27 @@
       .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
       .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
     }
-  </style>
+  
+    /* LANG SWITCHER */
+    .lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 32px; }
+    .lang-btn { background: none; border: none; cursor: pointer; padding: 5px 7px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(10,22,40,0.35); transition: color 0.2s; }
+    .lang-btn.active { color: var(--navy); border-bottom: 1px solid var(--bordeaux); }
+    .nav-right { display: flex; align-items: center; }
+
+    /* PAGE HERO DARK */
+    .page-header { background: #0A1628 !important; position: relative !important; overflow: hidden !important; }
+    .page-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 20% 50%, rgba(107,26,42,0.22) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+    .page-header > * { position: relative !important; z-index: 1 !important; }
+    .page-header .page-label { color: rgba(255,255,255,0.5) !important; }
+    .page-header .page-label::before { background: rgba(255,255,255,0.3) !important; }
+    .page-header .page-title { color: #FFFFFF !important; }
+    .page-header .page-title em { color: rgba(255,255,255,0.72) !important; }
+    .page-header .page-intro { color: rgba(255,255,255,0.62) !important; }
+    .page-header .page-stats { border-top-color: rgba(255,255,255,0.12) !important; }
+    .page-header .stat-number { color: #FFFFFF !important; }
+    .page-header .stat-label { color: rgba(255,255,255,0.5) !important; }
+    .page-header .stat-divider { background: rgba(255,255,255,0.15) !important; }
+</style>
 </head>
 <body>
 
@@ -285,24 +305,27 @@
   <nav>
     <a href="index.html" class="nav-logo">Africand</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="approach.html">Approach</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="insights.html">Insights</a></li>
-      <li><a href="careers.html" class="active">Careers</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+      <li><a href="services.html" data-en="Services" data-fr="Services">Services</a></li>
+      <li><a href="projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+      <li><a href="team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+      <li><a href="insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+      <li><a href="careers.html" class="active" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+      <li><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
     </ul>
     <button class="nav-burger" id="burger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
+      <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+    </div>
   </nav>
 
   <!-- PAGE HEADER -->
   <header class="page-header">
-    <p class="page-label">Careers</p>
-    <h1 class="page-title">
-      Build something<br>
+    <p class="page-label" data-en="Careers" data-fr="Carri&#232;res">Careers</p>
+    <h1 class="page-title" data-en="Build something<br><em>that matters.</em>" data-fr="Construire quelque chose<br><em>qui compte.</em>">Build something<br>
       <em>that matters.</em>
     </h1>
   </header>
@@ -310,7 +333,7 @@
   <!-- STATEMENT -->
   <section class="statement-bloc" id="stmtEl">
     <div class="statement-inner">
-      <p class="statement-text">
+      <p class="statement-text" data-en="We work at the intersection of finance, agriculture, and West African economic development. The problems are hard. The impact is real." data-fr="Nous travaillons &agrave; l&apos;intersection de la finance, de l&apos;agriculture et du d&eacute;veloppement &eacute;conomique en Afrique de l&apos;Ouest. Les probl&egrave;mes sont complexes. L&apos;impact est r&eacute;el.">
         We work at the intersection of finance, agriculture, and West African economic development.
         The problems are hard. The impact is real.
       </p>
@@ -319,39 +342,39 @@
 
   <!-- WHAT WE LOOK FOR -->
   <section class="criteria-bloc">
-    <p class="section-label">What We Look For</p>
+    <p class="section-label" data-en="What We Look For" data-fr="Ce que Nous Recherchons">What We Look For</p>
     <div class="criteria-grid">
       <div class="criteria-item" id="crit1">
         <span class="crit-num">I</span>
-        <h3 class="crit-title">Analytical Rigour</h3>
-        <p class="crit-body">You build financial models from first principles and stress-test assumptions before presenting conclusions.</p>
+        <h3 class="crit-title" data-en="Analytical Rigour" data-fr="Rigueur Analytique">Analytical Rigour</h3>
+        <p class="crit-body" data-en="You build financial models from first principles and stress-test assumptions before presenting conclusions." data-fr="Vous construisez des mod&egrave;les financiers &agrave; partir de principes fondamentaux et testez les hypoth&egrave;ses avant de pr&eacute;senter vos conclusions.">You build financial models from first principles and stress-test assumptions before presenting conclusions.</p>
       </div>
       <div class="criteria-item" id="crit2">
         <span class="crit-num">II</span>
-        <h3 class="crit-title">Sector Conviction</h3>
-        <p class="crit-body">You understand why agro-industry financing in West Africa is structurally underserved, and you want to fix it.</p>
+        <h3 class="crit-title" data-en="Sector Conviction" data-fr="Conviction Sectorielle">Sector Conviction</h3>
+        <p class="crit-body" data-en="You understand why agro-industry financing in West Africa is structurally underserved, and you want to fix it." data-fr="Vous comprenez pourquoi le financement de l&apos;agro-industrie en Afrique de l&apos;Ouest est structurellement insuffisant, et vous voulez y rem&eacute;dier.">You understand why agro-industry financing in West Africa is structurally underserved, and you want to fix it.</p>
       </div>
       <div class="criteria-item" id="crit3">
         <span class="crit-num">III</span>
-        <h3 class="crit-title">Execution Focus</h3>
-        <p class="crit-body">Advisory work here closes transactions. You are comfortable owning deliverables end-to-end, from information memorandum to lender Q&amp;A.</p>
+        <h3 class="crit-title" data-en="Execution Focus" data-fr="Focus sur l&apos;Ex&eacute;cution">Execution Focus</h3>
+        <p class="crit-body" data-en="Advisory work here closes transactions. You are comfortable owning deliverables end-to-end, from information memorandum to lender Q&amp;A." data-fr="Le travail de conseil ici cl&ocirc;ture des transactions. Vous &ecirc;tes &agrave; l&apos;aise pour assumer la responsabilit&eacute; des livrables de bout en bout, du m&eacute;morandum d&apos;information aux questions-r&eacute;ponses avec les pr&ecirc;teurs.">Advisory work here closes transactions. You are comfortable owning deliverables end-to-end, from information memorandum to lender Q&amp;A.</p>
       </div>
     </div>
   </section>
 
   <!-- OPEN POSITIONS -->
   <section class="positions-bloc">
-    <p class="section-label">Open Positions</p>
+    <p class="section-label" data-en="Open Positions" data-fr="Postes Ouverts">Open Positions</p>
     <div class="positions-list">
 
       <a href="careers/analyst-financial-structuring.html" class="position-item" id="pos1">
         <div class="pos-left">
-          <span class="pos-tag">Advisory</span>
-          <h3 class="pos-title">Analyst, Financial Structuring</h3>
+          <span class="pos-tag" data-en="Advisory" data-fr="Conseil">Advisory</span>
+          <h3 class="pos-title" data-en="Analyst, Financial Structuring" data-fr="Analyste, Structuration Financi&#232;re">Analyst, Financial Structuring</h3>
           <div class="pos-meta">
             <span>Abidjan, Côte d'Ivoire</span>
-            <span>Full-time</span>
-            <span>Junior · 0–3 years</span>
+            <span data-en="Full-time" data-fr="Temps plein">Full-time</span>
+            <span data-en="Junior · 0–3 years" data-fr="Junior · 0–3 ans">Junior · 0–3 years</span>
           </div>
         </div>
         <span class="pos-arrow">&#8594;</span>
@@ -359,12 +382,12 @@
 
       <a href="careers/associate-transaction-advisory.html" class="position-item" id="pos2">
         <div class="pos-left">
-          <span class="pos-tag">Advisory</span>
-          <h3 class="pos-title">Associate, Transaction Advisory</h3>
+          <span class="pos-tag" data-en="Advisory" data-fr="Conseil">Advisory</span>
+          <h3 class="pos-title" data-en="Associate, Transaction Advisory" data-fr="Charg&#233; de Mission, Conseil en Transactions">Associate, Transaction Advisory</h3>
           <div class="pos-meta">
             <span>Abidjan, Côte d'Ivoire</span>
-            <span>Full-time</span>
-            <span>Mid-level · 3–6 years</span>
+            <span data-en="Full-time" data-fr="Temps plein">Full-time</span>
+            <span data-en="Mid-level · 3–6 years" data-fr="Confirmé · 3–6 ans">Mid-level · 3–6 years</span>
           </div>
         </div>
         <span class="pos-arrow">&#8594;</span>
@@ -372,12 +395,12 @@
 
       <a href="careers/sector-intelligence-analyst.html" class="position-item" id="pos3">
         <div class="pos-left">
-          <span class="pos-tag">Research</span>
-          <h3 class="pos-title">Sector Intelligence Analyst</h3>
+          <span class="pos-tag" data-en="Research" data-fr="Recherche">Research</span>
+          <h3 class="pos-title" data-en="Sector Intelligence Analyst" data-fr="Analyste en Intelligence Sectorielle">Sector Intelligence Analyst</h3>
           <div class="pos-meta">
             <span>Abidjan, Côte d'Ivoire</span>
-            <span>Full-time</span>
-            <span>Junior · 0–3 years</span>
+            <span data-en="Full-time" data-fr="Temps plein">Full-time</span>
+            <span data-en="Junior · 0–3 years" data-fr="Junior · 0–3 ans">Junior · 0–3 years</span>
           </div>
         </div>
         <span class="pos-arrow">&#8594;</span>
@@ -388,16 +411,15 @@
 
   <!-- SPECULATIVE APPLICATION -->
   <section class="speculative-bloc" id="specEl">
-    <p class="spec-label">Speculative Application</p>
-    <h2 class="spec-title">
-      Don't see your role?<br>
+    <p class="spec-label" data-en="Speculative Application" data-fr="Candidature Spontan&eacute;e">Speculative Application</p>
+    <h2 class="spec-title" data-en="Don't see your role?<br><em>Write to us anyway.</em>" data-fr="Vous ne trouvez pas votre poste ?<br><em>&Eacute;crivez-nous quand m&ecirc;me.</em>">Don't see your role?<br>
       <em>Write to us anyway.</em>
     </h2>
-    <p class="spec-body">
+    <p class="spec-body" data-en="We are a small team and we build selectively. If you bring exceptional skills in financial modelling, DFI processes, or West African agricultural markets, we want to hear from you." data-fr="Nous sommes une petite &eacute;quipe et nous recrutrons s&eacute;lectivement. Si vous apportez des comp&eacute;tences exceptionnelles en mod&eacute;lisation financi&egrave;re, processus IFD ou march&eacute;s agricoles ouest-africains, nous souhaitons vous rencontrer.">
       We are a small team and we build selectively. If you bring exceptional skills in financial modelling, DFI processes, or West African agricultural markets, we want to hear from you.
     </p>
     <a href="contact.html" class="spec-link">
-      Send a Speculative Application &nbsp;<span class="arrow">&#8594;</span>
+      <span data-en="Send a Speculative Application" data-fr="Envoyer une Candidature Spontan&eacute;e">Send a Speculative Application</span> &nbsp;<span class="arrow">&#8594;</span>
     </a>
   </section>
 
@@ -406,51 +428,66 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <p class="footer-logo">Africand Consulting</p>
-        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-tagline" data-en="Financial &amp; Strategic Advisory · Abidjan" data-fr="Conseil Financier &amp; Strat&#233;gique · Abidjan">Financial &amp; Strategic Advisory · Abidjan</p>
         <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
       </div>
       <div class="footer-nav-col">
-        <p class="footer-col-label">Navigation</p>
+        <p class="footer-col-label" data-en="Navigation" data-fr="Navigation">Navigation</p>
         <ul class="footer-links">
-          <li><a href="approach.html">Approach</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="team.html">Team</a></li>
-          <li><a href="insights.html">Insights</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+          <li><a href="projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+          <li><a href="services.html" data-en="Services" data-fr="Services">Services</a></li>
+          <li><a href="team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+          <li><a href="insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+          <li><a href="careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+          <li><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-addr-col">
-        <p class="footer-col-label">Addresses</p>
+        <p class="footer-col-label" data-en="Addresses" data-fr="Adresses">Addresses</p>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-label" data-en="Operational Headquarters" data-fr="Si&#232;ge Op&#233;rationnel">Operational Headquarters</p>
           <p class="footer-addr-value">
             Cocody Djorobité, CIE Base<br>
             Corner of Salaï Boua Koffi Konan Street<br>
             &amp; Bernadette Tahet Street<br>
             Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+          <p class="footer-addr-note" data-en="Project coordination and advisory activities." data-fr="Coordination de projets et activit&#233;s de conseil.">Project coordination and advisory activities.</p>
         </div>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-label" data-en="Institutional Address" data-fr="Adresse Institutionnelle">Institutional Address</p>
           <p class="footer-addr-value">
             XL Building, 6th &amp; 7th Floor<br>
             Republic Boulevard<br>
             Plateau, Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+          <p class="footer-addr-note" data-en="Institutional and commercial correspondence." data-fr="Correspondance institutionnelle et commerciale.">Institutional and commercial correspondence.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-copy" data-en="© 2025 Africand Consulting. All rights reserved." data-fr="© 2025 Africand Consulting. Tous droits r&#233;serv&#233;s.">© 2025 Africand Consulting. All rights reserved.</p>
       <p class="footer-legal">contact@africand.com</p>
     </div>
   </footer>
 
   <script>
+    // Language switcher
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+    (function() {
+      var saved = localStorage.getItem('lang') || 'en';
+      if (saved === 'fr') setLang('fr');
+    })();
+
     document.getElementById('burger').addEventListener('click', function() {
       document.getElementById('navLinks').classList.toggle('open');
     });

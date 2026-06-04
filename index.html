@@ -34,77 +34,178 @@
     /* ── NAV ─────────────────────────────────────────────────── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: var(--white);
+      background: transparent;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 80px; height: 72px;
+      border-bottom: 1px solid rgba(107,26,42,0.6);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    nav.nav--solid {
+      background: var(--white);
       border-bottom: var(--rule);
     }
     .nav-logo {
-      font-family: var(--font-serif); font-weight: 500; font-size: 17px;
-      letter-spacing: 0.22em; color: var(--navy);
+      font-family: var(--font-serif); font-weight: 600; font-size: 22px;
+      letter-spacing: 0.28em; color: #FFFFFF;
       text-decoration: none; text-transform: uppercase;
+      transition: color 0.4s ease;
+      opacity: 1;
     }
+    nav.nav--solid .nav-logo { color: var(--navy); }
     .nav-links { display: flex; gap: 44px; list-style: none; }
     .nav-links a {
       font-family: var(--font-sans); font-size: 11px; font-weight: 400;
       letter-spacing: 0.13em; text-transform: uppercase;
-      color: #3A3A3A; text-decoration: none; transition: color 0.2s;
+      color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--navy); }
+    .nav-links a:hover { color: var(--white); }
+    nav.nav--solid .nav-links a { color: #3A3A3A; }
+    nav.nav--solid .nav-links a:hover { color: var(--navy); }
     .nav-burger {
       display: none; flex-direction: column; gap: 5px;
       cursor: pointer; padding: 4px; background: none; border: none;
     }
-    .nav-burger span { display: block; width: 22px; height: 1px; background: var(--navy); }
+    .nav-burger span { display: block; width: 22px; height: 1px; background: var(--white); transition: background 0.4s; }
+    nav.nav--solid .nav-burger span { background: var(--navy); }
 
-    /* ── §1 HERO — 100% TYPOGRAPHIQUE ───────────────────────── */
+    /* ── §1 HERO — BLEU NUIT PREMIUM ───────────────────────── */
     .hero {
       min-height: 100vh;
-      padding: calc(72px + 160px) 80px 160px;
-      background: var(--white);
-      display: flex; align-items: flex-end;
+      padding: calc(72px + 80px) 80px 80px;
+      background: #0A1628;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      align-items: end;
+      gap: 64px;
       position: relative; overflow: hidden;
     }
 
-    /* Numéro décoratif — arrière-plan très discret */
+    /* Report cards column */
+    .hero-reports {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; gap: 3px;
+      opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 1.0s forwards;
+      align-self: stretch;
+    }
+    .hero-report-card {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      text-decoration: none; position: relative;
+      overflow: hidden; flex: 1;
+      min-height: 220px;
+      transition: transform 0.3s ease;
+    }
+    .hero-report-card:hover { transform: scale(1.01); }
+    .hrc-img {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.5s ease;
+    }
+    .hero-report-card:hover .hrc-img { transform: scale(1.04); }
+    /* Dark gradient overlay bottom */
+    .hrc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,22,40,0.15) 0%,
+        rgba(10,22,40,0.55) 45%,
+        rgba(10,22,40,0.92) 100%
+      );
+    }
+    .hrc-body {
+      position: relative; z-index: 2;
+      padding: 20px 24px 20px;
+    }
+    .hrc-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .hrc-year {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .hrc-sep { color: rgba(255,255,255,0.25); font-size: 10px; }
+    .hrc-tag {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--bordeaux);
+    }
+    .hrc-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: 18px; line-height: 1.35; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hrc-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--white);
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      padding: 9px 16px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .hero-report-card:hover .hrc-cta { background: var(--bordeaux); border-color: var(--bordeaux); }
+    .hrc-cta-arrow { transition: transform 0.2s; }
+    .hero-report-card:hover .hrc-cta-arrow { transform: translateX(4px); }
+
+    /* Grain texture via SVG filter */
+    .hero-grain {
+      position: absolute; inset: 0;
+      z-index: 1; pointer-events: none;
+      opacity: 0.55; mix-blend-mode: overlay;
+    }
+    .hero-grain rect { width: 100%; height: 100%; filter: url(#grain); }
+
+    /* Lumière radiale douce haut-gauche */
+    .hero-light {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(ellipse at 20% 42%, #0D1F3C 0%, #0A1628 55%, #070E1A 100%);
+      opacity: 0.55;
+    }
+
+    /* Vignette bords */
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.32) 100%);
+    }
+
+    /* Numéro filigrane */
     .hero-counter {
-      position: absolute; top: calc(72px + 32px); right: 80px;
+      position: absolute; top: 108px; right: 80px;
       font-family: var(--font-serif); font-weight: 300;
-      font-size: 200px; line-height: 1;
-      color: #F0F0EE;
+      font-size: 240px; line-height: 1;
+      color: rgba(255,255,255,0.05);
       letter-spacing: -0.04em;
       user-select: none; pointer-events: none;
-      z-index: 0;
+      z-index: 5;
     }
 
     .hero-inner {
-      max-width: 920px; position: relative; z-index: 1;
-      opacity: 0;
-      animation: fadeUp 1.1s ease 0.2s forwards;
+      max-width: 920px; position: relative; z-index: 10;
     }
 
     .hero-eyebrow {
       font-family: var(--font-sans); font-size: 10px; font-weight: 400;
       letter-spacing: 0.28em; text-transform: uppercase;
-      color: var(--bordeaux); margin-bottom: 40px;
+      color: rgba(255,255,255,0.6); margin-bottom: 48px;
       display: flex; align-items: center; gap: 16px;
+      opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s forwards;
     }
     .hero-eyebrow::before {
-      content: ''; display: block; width: 32px; height: 1px; background: var(--bordeaux);
+      content: ''; display: block; width: 40px; height: 1px; background: var(--bordeaux); flex-shrink: 0;
     }
 
     .hero-title {
       font-family: var(--font-serif); font-weight: 400;
-      font-size: clamp(56px, 7.5vw, 100px);
-      line-height: 1.04; color: var(--navy);
-      letter-spacing: -0.02em; margin-bottom: 40px;
+      font-size: clamp(48px, 7.5vw, 88px);
+      line-height: 1.05; color: var(--white);
+      letter-spacing: -0.02em; margin-bottom: 32px;
+      opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.4s forwards;
     }
     .hero-title em { font-style: italic; font-weight: 300; }
 
     .hero-sub {
       font-family: var(--font-sans); font-size: 18px; font-weight: 400;
-      color: var(--grey-light); line-height: 1.65;
-      max-width: 540px; margin-bottom: 60px;
+      color: rgba(255,255,255,0.55); line-height: 1.65;
+      max-width: 480px; margin-bottom: 48px;
+      opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.6s forwards;
     }
 
     .hero-cta {
@@ -112,27 +213,28 @@
       font-family: var(--font-sans); font-size: 11px; font-weight: 400;
       letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--bordeaux); text-decoration: none;
-      border-bottom: var(--rule); padding-bottom: 3px;
-      transition: opacity 0.2s;
+      border-bottom: 1px solid var(--bordeaux); padding-bottom: 4px;
+      transition: color 0.2s, border-color 0.2s;
+      opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.8s forwards;
     }
-    .hero-cta:hover { opacity: 0.6; }
+    .hero-cta:hover { color: var(--white); border-bottom-color: var(--white); }
     .hero-cta:hover .arrow { transform: translateX(4px); }
     .arrow { transition: transform 0.2s; }
 
-    /* Scroll hint */
+    /* Scroll indicator */
     .scroll-hint {
-      position: absolute; right: 80px; bottom: 64px;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
-      z-index: 1;
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      opacity: 0; animation: fadeInUp 0.8s ease 1.2s forwards;
+      z-index: 10;
     }
     .scroll-hint span {
-      font-family: var(--font-sans); font-size: 9px; font-weight: 400;
-      letter-spacing: 0.24em; text-transform: uppercase; color: #C8C8C6;
-      writing-mode: vertical-rl;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3);
+      writing-mode: vertical-rl; text-orientation: mixed;
     }
     .scroll-bar {
-      width: 1px; height: 48px; background: #E4E4E2; overflow: hidden; position: relative;
+      width: 1px; height: 48px; background: rgba(255,255,255,0.2); overflow: hidden; position: relative;
     }
     .scroll-bar::after {
       content: ''; position: absolute; top: -100%; left: 0;
@@ -610,6 +712,10 @@
     
 
     /* ── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -627,8 +733,8 @@
       .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.12); padding-right: 40px; }
       .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
       .expertise-label { padding: 56px 40px 0; }
-      .hero { padding: calc(72px + 100px) 40px 100px; }
-      .hero-counter { font-size: 140px; right: 40px; }
+      .hero { padding: calc(72px + 80px) 40px 80px; grid-template-columns: 1fr 300px; gap: 40px; }
+      .hero-counter { display: none; }
       .scroll-hint { right: 40px; }
       .img-content { padding: 0 40px 56px; }
       .market-bloc { padding: 80px 40px; }
@@ -656,13 +762,17 @@
       .nav-links.open {
         display: flex; flex-direction: column; gap: 0;
         position: fixed; top: 64px; left: 0; right: 0;
-        background: var(--white); padding: 32px 24px; border-bottom: var(--rule);
+        background: #0A1628; padding: 32px 24px; border-bottom: 1px solid rgba(107,26,42,0.6);
       }
-      .nav-links.open li { border-bottom: var(--sep); }
-      .nav-links.open a { display: block; padding: 16px 0; font-size: 13px; color: var(--grey-txt); }
+      .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .nav-links.open a { display: block; padding: 16px 0; font-size: 13px; color: rgba(255,255,255,0.8); }
+      nav.nav--solid .nav-links.open { background: var(--white); border-bottom: var(--rule); }
+      nav.nav--solid .nav-links.open li { border-bottom: var(--sep); }
+      nav.nav--solid .nav-links.open a { color: var(--grey-txt); }
       .nav-burger { display: flex; }
-      .hero { min-height: 100svh; padding: calc(64px + 72px) 24px 72px; align-items: flex-end; }
+      .hero { min-height: 100svh; padding: calc(64px + 60px) 24px 60px; grid-template-columns: 1fr; gap: 40px; align-items: start; }
       .hero-counter { display: none; }
+      .hero-reports { padding-bottom: 0; }
       .hero-title { font-size: clamp(40px, 11vw, 60px); }
       .hero-sub { font-size: 16px; margin-bottom: 40px; }
       .scroll-hint { display: none; }
@@ -736,7 +846,15 @@
       .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
       .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
     }
-  </style>
+  
+    /* LANG SWITCHER */
+    .lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 32px; }
+    .lang-btn { background: none; border: none; cursor: pointer; padding: 5px 7px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .lang-btn.active { color: var(--white); border-bottom: 1px solid var(--bordeaux); }
+    nav.nav--solid .lang-btn { color: rgba(10,22,40,0.4); }
+    nav.nav--solid .lang-btn.active { color: var(--navy); border-bottom-color: var(--bordeaux); }
+    .nav-right { display: flex; align-items: center; }
+</style>
 </head>
 <body>
 
@@ -744,65 +862,112 @@
   <nav>
     <a href="index.html" class="nav-logo">Africand</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="approach.html">Approach</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="insights.html">Insights</a></li>
-      <li><a href="careers.html">Careers</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+      <li><a href="services.html" data-en="Services" data-fr="Services">Services</a></li>
+      <li><a href="projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+      <li><a href="team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+      <li><a href="insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+      <li><a href="careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+      <li><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
     </ul>
     <button class="nav-burger" id="burger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
+      <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+    </div>
   </nav>
 
-  <!-- §1 HERO — BLANC PUR, TYPOGRAPHIE SEULE -->
+  <!-- §1 HERO — BLEU NUIT PREMIUM -->
   <section class="hero">
+
+    <!-- SVG grain filter -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+          <feColorMatrix type="saturate" values="0" in="noise" result="grey"/>
+          <feBlend in="SourceGraphic" in2="grey" mode="overlay"/>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Overlays -->
+    <div class="hero-grain" aria-hidden="true">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    </div>
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <!-- Filigrane 01 -->
     <div class="hero-counter" aria-hidden="true">01</div>
+
+    <!-- Contenu gauche -->
     <div class="hero-inner">
-      <p class="hero-eyebrow">From Farms to Processors and Export Markets</p>
-      <h1 class="hero-title">
+      <p class="hero-eyebrow" data-en="From Farms to Processors and Export Markets" data-fr="Des Exploitations aux Transformateurs et March&#233;s d&#8217;Export">From Farms to Processors and Export Markets</p>
+      <h1 class="hero-title" data-en="We structure capital<br>and build operational<br><em>capacity across African<br>agricultural value chains.</em>" data-fr="Nous structurons des financements<br>et renfon&#231;ons les capacit&#233;s<br><em>op&#233;rationnelles dans les fili&#232;res<br>agricoles africaines.</em>">
         We structure capital<br>
         and build operational<br>
         <em>capacity across African<br>agricultural value chains.</em>
       </h1>
-      <p class="hero-sub">
-        From origination to market.
-      </p>
+      <p class="hero-sub" data-en="From origination to market." data-fr="De l&#8217;origination au march&#233;.">From origination to market.</p>
       <a href="contact.html" class="hero-cta">
-        Engage Us <span class="arrow">&#8594;</span>
+        <span data-en="Engage Us" data-fr="Nous Contacter">Engage Us</span> <span class="arrow">&#8594;</span>
       </a>
     </div>
+
+    <!-- Report cards droite -->
+    <div class="hero-reports">
+
+      <a href="insights/agro-industry-financing-cote-divoire-2026.html" class="hero-report-card">
+        <div class="hrc-img" style="background-image:url('https://images.pexels.com/photos/17780405/pexels-photo-17780405.jpeg')"></div>
+        <div class="hrc-overlay"></div>
+        <div class="hrc-body">
+          <div class="hrc-meta">
+            <span class="hrc-year">2026</span>
+            <span class="hrc-sep">·</span>
+            <span class="hrc-tag">Market Note</span>
+          </div>
+          <p class="hrc-title" data-en="Agro-Industry Financing in C&#244;te d&#8217;Ivoire: State of Play 2026" data-fr="Financement de l&#8217;Agro-industrie en C&#244;te d&#8217;Ivoire&#160;: &#201;tat des Lieux 2026">Agro-Industry Financing in C&#244;te d&#8217;Ivoire: State of Play 2026</p>
+          <span class="hrc-cta"><span data-en="Read the report" data-fr="Lire le rapport">Read the report</span> <span class="hrc-cta-arrow">&#8594;</span></span>
+        </div>
+      </a>
+
+
+    </div>
+
+    <!-- Scroll indicator -->
     <div class="scroll-hint" aria-hidden="true">
       <div class="scroll-bar"></div>
       <span>Scroll</span>
     </div>
+
   </section>
 
   <!-- §2 CHIFFRES CLÉS -->
   <section class="stats-bloc">
     <div class="stat-item" id="stat1">
       <p class="stat-number">€115M+</p>
-      <p class="stat-label">Financing structured<br>and deployed</p>
+      <p class="stat-label" data-en="Financing structured<br>and deployed" data-fr="Financements structur&#233;s<br>et d&#233;ploy&#233;s">Financing structured<br>and deployed</p>
     </div>
     <div class="stat-item" id="stat2">
       <p class="stat-number">800+</p>
-      <p class="stat-label">Companies supported through<br>technical assistance</p>
+      <p class="stat-label" data-en="Companies supported through<br>technical assistance" data-fr="Entreprises accompagn&#233;es<br>en assistance technique">Companies supported through<br>technical assistance</p>
     </div>
     <div class="stat-item" id="stat3">
       <p class="stat-number">3,500+</p>
-      <p class="stat-label">Farmers reached across<br>our programmes</p>
+      <p class="stat-label" data-en="Farmers reached across<br>our programmes" data-fr="Producteurs atteints<br>dans nos programmes">Farmers reached across<br>our programmes</p>
     </div>
     <div class="stat-item" id="stat4">
       <p class="stat-number">3</p>
-      <p class="stat-label">Regions: West, East<br>and Southern Africa</p>
+      <p class="stat-label" data-en="Regions: West, East<br>and Southern Africa" data-fr="R&#233;gions : Afrique de l&#8217;Ouest,<br>de l&#8217;Est et Australe">Regions: West, East<br>and Southern Africa</p>
     </div>
   </section>
 
   <!-- §3 EXPERTISE LABEL -->
   <div class="expertise-label" id="expLabel">
-    <p class="exp-headline">A rare combination of three disciplines, anchored in African market realities.</p>
+    <p class="exp-headline" data-en="A rare combination of three disciplines, anchored in African market realities." data-fr="Une combinaison rare de trois disciplines, ancr&#233;e dans les r&#233;alit&#233;s des march&#233;s africains.">A rare combination of three disciplines, anchored in African market realities.</p>
   </div>
 
   <!-- §4 TROIS VALEURS -->
@@ -810,18 +975,18 @@
     <div class="values-grid" id="valuesGrid">
       <div class="value-col">
         <span class="val-num">I</span>
-        <h3 class="val-title">Corporate Finance</h3>
-        <p class="val-body">Due diligence &amp; ESG. Valuation. Deal structuring. Financial modelling. M&amp;A advisory. Capital raising.</p>
+        <h3 class="val-title" data-en="Corporate Finance" data-fr="Finance d&#8217;Entreprise">Corporate Finance</h3>
+        <p class="val-body" data-en="Due diligence &amp; ESG. Valuation. Deal structuring. Financial modelling. M&amp;A advisory. Capital raising." data-fr="Due diligence &amp; ESG. Valorisation. Structuration. Mod&eacute;lisation financi&egrave;re. Conseil M&amp;A. Lev&eacute;e de fonds.">Due diligence &amp; ESG. Valuation. Deal structuring. Financial modelling. M&amp;A advisory. Capital raising.</p>
       </div>
       <div class="value-col">
         <span class="val-num">II</span>
-        <h3 class="val-title">Impact Investment</h3>
-        <p class="val-body">Blended finance. Climate finance. Impact strategies. ESG measurement &amp; reporting. Investor sourcing. Fund structuring.</p>
+        <h3 class="val-title" data-en="Impact Investment" data-fr="Investissement &#224; Impact">Impact Investment</h3>
+        <p class="val-body" data-en="Blended finance. Climate finance. Impact strategies. ESG measurement &amp; reporting. Investor sourcing. Fund structuring." data-fr="Finance mixte. Finance climatique. Strat&eacute;gies d&apos;impact. Mesure &amp; reporting ESG. Identification d&apos;investisseurs. Structuration de fonds.">Blended finance. Climate finance. Impact strategies. ESG measurement &amp; reporting. Investor sourcing. Fund structuring.</p>
       </div>
       <div class="value-col">
         <span class="val-num">III</span>
-        <h3 class="val-title">Value Chain Development</h3>
-        <p class="val-body">Technical assistance design and management. SME and producer organisation support. Market development. Quality management.</p>
+        <h3 class="val-title" data-en="Value Chain Development" data-fr="D&#233;veloppement de Fili&#232;res">Value Chain Development</h3>
+        <p class="val-body" data-en="Technical assistance design and management. SME and producer organisation support. Market development. Quality management." data-fr="Conception et gestion de l&apos;assistance technique. Appui aux PME et aux organisations de producteurs. D&eacute;veloppement des march&eacute;s. Gestion de la qualit&eacute;.">Technical assistance design and management. SME and producer organisation support. Market development. Quality management.</p>
       </div>
     </div>
   </section>
@@ -832,12 +997,11 @@
       <img src="images/team/jean-elie-ngoran.jpg" alt="Jean Élie N'Goran" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.05) brightness(0.95);" />
     </div>
     <div class="partner-content">
-      <p class="partner-eyebrow">Managing Partner</p>
+      <p class="partner-eyebrow" data-en="Managing Partner" data-fr="Associ&eacute; G&eacute;rant">Managing Partner</p>
       <p class="partner-quote">
-        "African agricultural value chains do not lack potential.
-        They lack the financial architecture to unlock it."
+        <span data-en="&#8220;African agricultural value chains do not lack potential. They lack the financial architecture to unlock it.&#8221;" data-fr="&#8220;Les fili&#232;res agricoles africaines ne manquent pas de potentiel. Il leur manque l&#8217;architecture financi&#232;re pour le lib&#233;rer.&#8221;">&#8220;African agricultural value chains do not lack potential. They lack the financial architecture to unlock it.&#8221;</span>
       </p>
-      <p class="partner-body">
+      <p class="partner-body" data-en="Africand was built on a precise observation: the gap between capital availability and capital deployment in African agro-industry is not a market failure, it is a structuring failure. We exist to close that gap, mandate by mandate, with documented results." data-fr="Africand a &eacute;t&eacute; fond&eacute; sur une observation pr&eacute;cise : le foss&eacute; entre la disponibilit&eacute; des capitaux et leur d&eacute;ploiement dans l&apos;agro-industrie africaine n&apos;est pas un &eacute;chec de march&eacute;, c&apos;est un &eacute;chec de structuration. Nous existons pour combler ce foss&eacute;, mandat par mandat, avec des r&eacute;sultats document&eacute;s.">
         Africand was built on a precise observation: the gap between capital availability
         and capital deployment in African agro-industry is not a market failure,
         it is a structuring failure. We exist to close that gap,
@@ -845,7 +1009,7 @@
       </p>
       <div class="partner-sig">
         <p class="partner-name">Jean &#201;lie N&#8217;Goran</p>
-        <p class="partner-title">Managing Partner, Africand Consulting, Abidjan</p>
+        <p class="partner-title" data-en="Managing Partner, Africand Consulting, Abidjan" data-fr="Associ&eacute; G&eacute;rant, Africand Consulting, Abidjan">Managing Partner, Africand Consulting, Abidjan</p>
       </div>
     </div>
   </section>
@@ -854,8 +1018,8 @@
   <section class="insights-bloc">
 
     <div class="insights-header" id="insightsHeader">
-      <h2 class="insights-section-title">Our Insights</h2>
-      <p class="insights-section-sub">Monthly analysis on West African agro-industry financing</p>
+      <h2 class="insights-section-title" data-en="Our Insights" data-fr="Nos Publications">Our Insights</h2>
+      <p class="insights-section-sub" data-en="Monthly analysis on West African agro-industry financing" data-fr="Analyses mensuelles sur le financement de l&#8217;agro-industrie en Afrique de l&#8217;Ouest">Monthly analysis on West African agro-industry financing</p>
     </div>
 
     <div class="insights-grid">
@@ -873,8 +1037,8 @@
             </div>
           </div>
           <div class="card-bottom">
-            <h3 class="card-title">Why West African Agro-Industry Still Can't Access DFI Capital</h3>
-            <p class="card-author">Jean &#201;lie N&#8217;Goran<br>Managing Partner, Africand Consulting</p>
+            <h3 class="card-title" data-en="Why West African Agro-Industry Still Can't Access DFI Capital" data-fr="Pourquoi l&apos;Agro-industrie Ouest-Africaine ne Peut Toujours Pas Acc&eacute;der aux Capitaux des IFD">Why West African Agro-Industry Still Can't Access DFI Capital</h3>
+            <p class="card-author">Jean &#201;lie N&#8217;Goran<br><span data-en="Managing Partner, Africand Consulting" data-fr="Associ&eacute; G&eacute;rant, Africand Consulting">Managing Partner, Africand Consulting</span></p>
             <p class="card-date">June 2026</p>
           </div>
         </div>
@@ -894,8 +1058,8 @@
             </div>
           </div>
           <div class="card-bottom">
-            <h3 class="card-title">Agro-Industry Financing in C&#244;te d&#8217;Ivoire: State of Play 2026</h3>
-            <p class="card-author">Jean &#201;lie N&#8217;Goran<br>Managing Partner, Africand Consulting</p>
+            <h3 class="card-title" data-en="Agro-Industry Financing in C&#244;te d&#8217;Ivoire: State of Play 2026" data-fr="Financement de l&apos;Agro-industrie en C&ocirc;te d&apos;Ivoire : &Eacute;tat des Lieux 2026">Agro-Industry Financing in C&#244;te d&#8217;Ivoire: State of Play 2026</h3>
+            <p class="card-author">Jean &#201;lie N&#8217;Goran<br><span data-en="Managing Partner, Africand Consulting" data-fr="Associ&eacute; G&eacute;rant, Africand Consulting">Managing Partner, Africand Consulting</span></p>
             <p class="card-date">May 2026</p>
           </div>
         </div>
@@ -915,8 +1079,8 @@
             </div>
           </div>
           <div class="card-bottom">
-            <h3 class="card-title">The Cashew Processing Gap: A Financing Perspective</h3>
-            <p class="card-author">Jean &#201;lie N&#8217;Goran<br>Managing Partner, Africand Consulting</p>
+            <h3 class="card-title" data-en="The Cashew Processing Gap: A Financing Perspective" data-fr="Le D&eacute;ficit de Transformation du Cajou : Une Perspective de Financement">The Cashew Processing Gap: A Financing Perspective</h3>
+            <p class="card-author">Jean &#201;lie N&#8217;Goran<br><span data-en="Managing Partner, Africand Consulting" data-fr="Associ&eacute; G&eacute;rant, Africand Consulting">Managing Partner, Africand Consulting</span></p>
             <p class="card-date">April 2026</p>
           </div>
         </div>
@@ -926,7 +1090,7 @@
     </div>
 
     <a href="insights.html" class="insights-viewall">
-      View all Insights &nbsp;<span>&#8594;</span>
+      <span data-en="View all Insights" data-fr="Voir toutes les Publications">View all Insights</span> &nbsp;<span>&#8594;</span>
     </a>
 
   </section>
@@ -934,28 +1098,28 @@
   <!-- LATEST TRANSACTION -->
   <section class="latest-tx-bloc" id="latestTxEl">
     <div class="ltx-left">
-      <p class="ltx-eyebrow">Active Mandate</p>
+      <p class="ltx-eyebrow" data-en="Active Mandate" data-fr="Mandat Actif">Active Mandate</p>
       <span class="ltx-tag">Agriculture</span>
-      <h2 class="ltx-title">Cashew Value Chain Development</h2>
+      <h2 class="ltx-title" data-en="Cashew Value Chain Development" data-fr="D&#233;veloppement de la Fili&#232;re Cajou">Cashew Value Chain Development</h2>
       <ul class="ltx-points">
-        <li>International market access</li>
-        <li>Technical assistance programme structuring</li>
-        <li>Active mandate, ongoing</li>
+        <li data-en="International market access" data-fr="Acc&egrave;s au march&eacute; international">International market access</li>
+        <li data-en="Technical assistance programme structuring" data-fr="Structuration d&apos;un programme d&apos;assistance technique">Technical assistance programme structuring</li>
+        <li data-en="Active mandate, ongoing" data-fr="Mandat actif en cours">Active mandate, ongoing</li>
       </ul>
-      <a href="projects.html" class="ltx-link">View Track Record <span class="arrow">&#8594;</span></a>
+      <a href="projects.html" class="ltx-link"><span data-en="View Track Record" data-fr="Voir le Bilan de Transactions">View Track Record</span> <span class="arrow">&#8594;</span></a>
     </div>
     <div class="ltx-meta">
       <div class="ltx-meta-row">
-        <span class="ltx-meta-key">Geography</span>
-        <span class="ltx-meta-val">West Africa</span>
+        <span class="ltx-meta-key" data-en="Geography" data-fr="G&eacute;ographie">Geography</span>
+        <span class="ltx-meta-val" data-en="West Africa" data-fr="Afrique de l&apos;Ouest">West Africa</span>
       </div>
       <div class="ltx-meta-row">
-        <span class="ltx-meta-key">Year</span>
+        <span class="ltx-meta-key" data-en="Year" data-fr="Ann&eacute;e">Year</span>
         <span class="ltx-meta-val">2026</span>
       </div>
       <div class="ltx-meta-row">
-        <span class="ltx-meta-key">Status</span>
-        <span class="ltx-meta-val">Active Mandate</span>
+        <span class="ltx-meta-key" data-en="Status" data-fr="Statut">Status</span>
+        <span class="ltx-meta-val" data-en="Active Mandate" data-fr="Mandat Actif">Active Mandate</span>
       </div>
     </div>
   </section>
@@ -964,32 +1128,31 @@
   <section class="careers-bloc" id="careersEl">
     <div class="careers-photo" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&auto=format&fit=crop')"></div>
     <div class="careers-content">
-      <p class="careers-eyebrow">Careers at Africand</p>
-      <h2 class="careers-title">
-        Build something<br>
+      <p class="careers-eyebrow" data-en="Careers at Africand" data-fr="Carri&egrave;res chez Africand">Careers at Africand</p>
+      <h2 class="careers-title" data-en="Build something<br><em>that matters.</em>" data-fr="Construire quelque chose<br><em>qui compte.</em>">Build something<br>
         <em>that matters.</em>
       </h2>
-      <p class="careers-body">
+      <p class="careers-body" data-en="We work at the intersection of finance, agriculture, and African economic development. We are a small team. The problems are hard. The impact is real and documented." data-fr="Nous travaillons &agrave; l&apos;intersection de la finance, de l&apos;agriculture et du d&eacute;veloppement &eacute;conomique africain. Nous sommes une petite &eacute;quipe. Les probl&egrave;mes sont complexes. L&apos;impact est r&eacute;el et document&eacute;">
         We work at the intersection of finance, agriculture,
         and African economic development.
         We are a small team. The problems are hard.
         The impact is real and documented.
       </p>
       <a href="careers.html" class="careers-link">
-        View Open Positions <span class="arrow">&#8594;</span>
+        <span data-en="View Open Positions" data-fr="Voir les Postes Ouverts">View Open Positions</span> <span class="arrow">&#8594;</span>
       </a>
     </div>
   </section>
 
   <!-- §6 CTA FINAL -->
   <section class="cta-bloc">
-    <h2 class="cta-title">
+    <h2 class="cta-title" data-en="Ready to structure<br><em>your transaction?</em>" data-fr="Pr&#234;t &#224; structurer<br><em>votre transaction&#160;?</em>">
       Ready to structure<br>
       <em>your transaction?</em>
     </h2>
     <div class="cta-row">
       <a href="contact.html" class="cta-link">
-        Engage Us <span class="arrow">&#8594;</span>
+        <span data-en="Engage Us" data-fr="Nous Contacter">Engage Us</span> <span class="arrow">&#8594;</span>
       </a>
       <span class="cta-email">contact@africand.com</span>
     </div>
@@ -1000,51 +1163,80 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <p class="footer-logo">Africand Consulting</p>
-        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-tagline" data-en="Financial &amp; Strategic Advisory · Abidjan" data-fr="Conseil Financier &amp; Strat&#233;gique · Abidjan">Financial &amp; Strategic Advisory · Abidjan</p>
         <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
       </div>
       <div class="footer-nav-col">
-        <p class="footer-col-label">Navigation</p>
+        <p class="footer-col-label" data-en="Navigation" data-fr="Navigation">Navigation</p>
         <ul class="footer-links">
-          <li><a href="approach.html">Approach</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="team.html">Team</a></li>
-          <li><a href="insights.html">Insights</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+          <li><a href="projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+          <li><a href="services.html" data-en="Services" data-fr="Services">Services</a></li>
+          <li><a href="team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+          <li><a href="insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+          <li><a href="careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+          <li><a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-addr-col">
-        <p class="footer-col-label">Addresses</p>
+        <p class="footer-col-label" data-en="Addresses" data-fr="Adresses">Addresses</p>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-label" data-en="Operational Headquarters" data-fr="Si&#232;ge Op&#233;rationnel">Operational Headquarters</p>
           <p class="footer-addr-value">
             Cocody Djorobité, CIE Base<br>
             Corner of Salaï Boua Koffi Konan Street<br>
             &amp; Bernadette Tahet Street<br>
             Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+          <p class="footer-addr-note" data-en="Project coordination and advisory activities." data-fr="Coordination de projets et activit&#233;s de conseil.">Project coordination and advisory activities.</p>
         </div>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-label" data-en="Institutional Address" data-fr="Adresse Institutionnelle">Institutional Address</p>
           <p class="footer-addr-value">
             XL Building, 6th &amp; 7th Floor<br>
             Republic Boulevard<br>
             Plateau, Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+          <p class="footer-addr-note" data-en="Institutional and commercial correspondence." data-fr="Correspondance institutionnelle et commerciale.">Institutional and commercial correspondence.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-copy" data-en="© 2025 Africand Consulting. All rights reserved." data-fr="© 2025 Africand Consulting. Tous droits r&#233;serv&#233;s.">© 2025 Africand Consulting. All rights reserved.</p>
       <p class="footer-legal">contact@africand.com</p>
     </div>
   </footer>
 
   <script>
+    // Language switcher
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+    (function() {
+      var saved = localStorage.getItem('lang') || 'en';
+      if (saved === 'fr') setLang('fr');
+    })();
+
+    // Nav: transparent on hero → solid as soon as user scrolls
+    (function() {
+      var nav = document.querySelector('nav');
+      function updateNav() {
+        if (window.scrollY > 40) {
+          nav.classList.add('nav--solid');
+        } else {
+          nav.classList.remove('nav--solid');
+        }
+      }
+      window.addEventListener('scroll', updateNav, { passive: true });
+      updateNav();
+    })();
+
     // Burger
     document.getElementById('burger').addEventListener('click', function() {
       document.getElementById('navLinks').classList.toggle('open');

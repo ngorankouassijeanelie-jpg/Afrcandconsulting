@@ -26,7 +26,7 @@
       background: var(--white); display: flex; align-items: center;
       justify-content: space-between; padding: 0 80px; height: 72px; border-bottom: var(--rule);
     }
-    .nav-logo { font-family: var(--font-serif); font-weight: 500; font-size: 17px; letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase; }
+    .nav-logo { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: 0.28em; color: var(--navy); text-decoration: none; text-transform: uppercase; transition: color 0.4s ease; opacity: 1; }
     .nav-links { display: flex; gap: 44px; list-style: none; }
     .nav-links a { font-family: var(--font-sans); font-size: 11px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: #3A3A3A; text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--navy); }
@@ -175,21 +175,31 @@
       .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
       .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
     }
-  </style>
+  
+    /* LANG SWITCHER */
+    .lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 32px; }
+    .lang-btn { background: none; border: none; cursor: pointer; padding: 5px 7px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(10,22,40,0.35); transition: color 0.2s; }
+    .lang-btn.active { color: var(--navy); border-bottom: 1px solid var(--bordeaux); }
+    .nav-right { display: flex; align-items: center; }
+</style>
 </head>
 <body>
 
   <nav>
     <a href="../index.html" class="nav-logo">Africand Consulting</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="../approach.html">Approach</a></li>
-      <li><a href="../services.html">Services</a></li>
-      <li><a href="../projects.html">Projects</a></li>
-      <li><a href="../team.html">Team</a></li>
-      <li><a href="../insights.html">Insights</a></li>
-      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="../approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+      <li><a href="../services.html" data-en="Services" data-fr="Services">Services</a></li>
+      <li><a href="../projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+      <li><a href="../team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+      <li><a href="../insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+      <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
     </ul>
     <button class="nav-burger" id="burger"><span></span><span></span><span></span></button>
+      <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+    </div>
   </nav>
 
   <header class="article-header">
@@ -197,18 +207,17 @@
     <div class="header-overlay"></div>
     <div class="header-content">
       <div class="header-top">
-        <span class="header-tag">Sector Note</span>
+        <span class="header-tag" data-en="Sector Note" data-fr="Note Sectorielle">Sector Note</span>
         <div class="header-top-right">
           <span class="header-readtime">7 min read</span>
           <span class="header-lang">EN</span>
         </div>
       </div>
-      <h1 class="header-title">
-        The Cashew Processing Gap<br>
+      <h1 class="header-title" data-en="The Cashew Processing Gap<br>A Financing Perspective" data-fr="Le Déficit de Transformation du Cajou : Une Perspective de Financement">The Cashew Processing Gap<br>
         A Financing Perspective
       </h1>
       <div class="header-meta">
-        <span class="header-author">Jean &#201;lie N&#8217;Goran, Managing Partner, Africand Consulting</span>
+        <span class="header-author">Jean &#201;lie N'Goran, <span data-en="Managing Partner, Africand Consulting" data-fr="Associé Gérant, Africand Consulting">Managing Partner, Africand Consulting</span></span>
         <span class="header-date">April 2026</span>
       </div>
     </div>
@@ -217,11 +226,11 @@
   <article class="article-body">
 
     <div class="breadcrumb">
-      <a href="../insights.html">&#8592; &nbsp;All Insights</a>
+      <a href="../insights.html"><span data-en="&#8592; &nbsp;All Insights" data-fr="&#8592; &nbsp;Retour aux Publications">&#8592; &nbsp;All Insights</span></a>
     </div>
 
     <div class="exec-summary">
-      <p class="exec-label">Executive Summary</p>
+      <p class="exec-label" data-en="Executive Summary" data-fr="Résumé Exécutif">Executive Summary</p>
       <p class="exec-text">
         C&#244;te d&#8217;Ivoire produces 45% of global raw cashew supply yet processes
         less than 12% domestically. The gap is not a production problem.
@@ -234,7 +243,7 @@
 
     <div class="article-section">
       <span class="section-num">I</span>
-      <h2 class="section-title">The Scale of the Gap</h2>
+      <h2 class="section-title" data-en="The Scale of the Gap" data-fr="L'Ampleur du Déficit">The Scale of the Gap</h2>
       <div class="section-body">
         <p>
           C&#244;te d&#8217;Ivoire exports approximately 800,000 tonnes of raw cashew
@@ -269,7 +278,7 @@
 
     <div class="article-section">
       <span class="section-num">II</span>
-      <h2 class="section-title">Why Financing Has Not Followed Ambition</h2>
+      <h2 class="section-title" data-en="Why Financing Has Not Followed Ambition" data-fr="Pourquoi le Financement n'a Pas Suivi l'Ambition">Why Financing Has Not Followed Ambition</h2>
       <div class="section-body">
         <p>
           The investment case for cashew processing is clear. The raw material
@@ -315,7 +324,7 @@
 
     <div class="article-section">
       <span class="section-num">III</span>
-      <h2 class="section-title">Where Capital Is Available Today</h2>
+      <h2 class="section-title" data-en="Where Capital Is Available Today" data-fr="Où les Capitaux Sont Disponibles Aujourd'hui">Where Capital Is Available Today</h2>
       <div class="section-body">
         <p>
           Despite the barriers, capital is available for cashew processing           for operators who approach the right institutions with the right preparation.
@@ -349,7 +358,7 @@
 
     <div class="article-section">
       <span class="section-num">IV</span>
-      <h2 class="section-title">The Africand Perspective</h2>
+      <h2 class="section-title" data-en="The Africand Perspective" data-fr="La Perspective Africand">The Africand Perspective</h2>
       <div class="section-body">
         <p>
           We have structured and closed cashew processing transactions
@@ -370,7 +379,7 @@
 
     <div class="article-footer">
       <p class="footer-note-logo">Africand Consulting</p>
-      <p class="footer-note-text">
+      <p class="footer-note-text" data-en="This analysis was produced by Africand Consulting financial and strategic advisory for agro-industry in West Africa." data-fr="Cette analyse a été produite par Africand Consulting, conseil financier et stratégique pour l'agro-industrie en Afrique de l'Ouest.">
         This analysis was produced by Africand Consulting financial and strategic
         advisory for agro-industry in West Africa.<br>
         <a href="mailto:contact@africand.com">contact@africand.com</a> &nbsp;&#183;&nbsp;
@@ -381,7 +390,7 @@
   </article>
 
   <section class="related-section">
-    <h2 class="related-title">Related Notes</h2>
+    <h2 class="related-title" data-en="Related Notes" data-fr="Notes Liées">Related Notes</h2>
     <div class="related-grid">
       <a href="why-west-african-agro-industry-cant-access-dfi-capital.html" class="related-card">
         <span class="related-tag">Opinion</span>
@@ -400,51 +409,66 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <p class="footer-logo">Africand Consulting</p>
-        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-tagline" data-en="Financial &amp; Strategic Advisory · Abidjan" data-fr="Conseil Financier &amp; Strat&#233;gique · Abidjan">Financial &amp; Strategic Advisory · Abidjan</p>
         <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
       </div>
       <div class="footer-nav-col">
-        <p class="footer-col-label">Navigation</p>
+        <p class="footer-col-label" data-en="Navigation" data-fr="Navigation">Navigation</p>
         <ul class="footer-links">
-          <li><a href="../approach.html">Approach</a></li>
-          <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../services.html">Services</a></li>
-          <li><a href="../team.html">Team</a></li>
-          <li><a href="../insights.html">Insights</a></li>
-          <li><a href="../careers.html">Careers</a></li>
-          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../approach.html" data-en="Approach" data-fr="Approche">Approach</a></li>
+          <li><a href="../projects.html" data-en="Projects" data-fr="Projets">Projects</a></li>
+          <li><a href="../services.html" data-en="Services" data-fr="Services">Services</a></li>
+          <li><a href="../team.html" data-en="Team" data-fr="&#201;quipe">Team</a></li>
+          <li><a href="../insights.html" data-en="Insights" data-fr="Publications">Insights</a></li>
+          <li><a href="../careers.html" data-en="Careers" data-fr="Carri&#232;res">Careers</a></li>
+          <li><a href="../contact.html" data-en="Contact" data-fr="Contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-addr-col">
-        <p class="footer-col-label">Addresses</p>
+        <p class="footer-col-label" data-en="Addresses" data-fr="Adresses">Addresses</p>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-label" data-en="Operational Headquarters" data-fr="Si&#232;ge Op&#233;rationnel">Operational Headquarters</p>
           <p class="footer-addr-value">
             Cocody Djorobité, CIE Base<br>
             Corner of Salaï Boua Koffi Konan Street<br>
             &amp; Bernadette Tahet Street<br>
             Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+          <p class="footer-addr-note" data-en="Project coordination and advisory activities." data-fr="Coordination de projets et activit&#233;s de conseil.">Project coordination and advisory activities.</p>
         </div>
         <div class="footer-addr-item">
-          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-label" data-en="Institutional Address" data-fr="Adresse Institutionnelle">Institutional Address</p>
           <p class="footer-addr-value">
             XL Building, 6th &amp; 7th Floor<br>
             Republic Boulevard<br>
             Plateau, Abidjan, Ivory Coast
           </p>
-          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+          <p class="footer-addr-note" data-en="Institutional and commercial correspondence." data-fr="Correspondance institutionnelle et commerciale.">Institutional and commercial correspondence.</p>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-copy" data-en="© 2025 Africand Consulting. All rights reserved." data-fr="© 2025 Africand Consulting. Tous droits r&#233;serv&#233;s.">© 2025 Africand Consulting. All rights reserved.</p>
       <p class="footer-legal">contact@africand.com</p>
     </div>
   </footer>
 
   <script>
+    // Language switcher
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+    (function() {
+      var saved = localStorage.getItem('lang') || 'en';
+      if (saved === 'fr') setLang('fr');
+    })();
+
     document.getElementById('burger').addEventListener('click', function() {
       document.getElementById('navLinks').classList.toggle('open');
     });
