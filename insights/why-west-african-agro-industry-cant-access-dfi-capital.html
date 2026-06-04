@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why West African Agro-Industry Still Can't Access DFI Capital | Africand Consulting</title>
+  <meta name="description" content="Africand Consulting examines the structural barriers preventing West African agro-industrial SMEs from accessing development finance institution capital in 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    :root {
+      --white:    #FFFFFF;
+      --navy:     #0A1628;
+      --bordeaux: #6B1A2A;
+      --grey-bg:  #F5F5F3;
+      --grey-txt: #1A1A1A;
+      --grey:     #4A4A4A;
+      --note-color: #111111;
+      --rule:     1px solid #6B1A2A;
+      --sep:      1px solid #D4D4D2;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Inter', Helvetica Neue, Arial, sans-serif;
+    }
+    body { background: var(--white); color: var(--grey); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 80px; height: 72px;
+      border-bottom: var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--font-serif); font-weight: 500; font-size: 17px;
+      letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 44px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.13em; text-transform: uppercase; color: #3A3A3A; text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-burger span { display: block; width: 22px; height: 1px; background: var(--navy); }
+
+    /* ── EN-TÊTE PLEIN LARGEUR ── */
+    .article-header {
+      position: relative;
+      width: 100%; height: 72vh; min-height: 480px;
+      margin-top: 72px;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .header-img {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=85&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      filter: grayscale(0.65) brightness(0.38) contrast(1.08);
+    }
+    .header-overlay {
+      position: absolute; inset: 0;
+      background: rgba(17, 17, 17, 0.76);
+    }
+    .header-content {
+      position: relative; z-index: 2;
+      padding: 0 80px 64px;
+      width: 100%;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+    .header-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: auto; padding-top: 48px;
+    }
+    .header-tag {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.75);
+    }
+    .header-top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .header-readtime { font-family: var(--font-sans); font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.65); }
+    .header-lang { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .header-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(32px, 4.5vw, 58px);
+      line-height: 1.12; color: var(--white);
+      max-width: 820px; margin-bottom: 24px; margin-top: 80px;
+    }
+    .header-meta { display: flex; flex-direction: column; gap: 4px; }
+    .header-author { font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.75); }
+    .header-date { font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.55); }
+
+    /* ── CORPS DE L'ARTICLE ── */
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 40px 120px;
+    }
+
+    /* Breadcrumb retour */
+    .breadcrumb {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 64px;
+    }
+    .breadcrumb a {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--bordeaux); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: opacity 0.2s;
+    }
+    .breadcrumb a:hover { opacity: 0.7; }
+
+    /* Executive Summary */
+    .exec-summary {
+      background: var(--grey-bg);
+      padding: 32px 32px 32px 36px;
+      border-left: 3px solid var(--bordeaux);
+      margin-bottom: 64px;
+    }
+    .exec-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 16px;
+    }
+    .exec-text {
+      font-family: var(--font-sans); font-size: 17px; font-weight: 400;
+      font-style: italic; color: var(--navy); line-height: 1.75;
+    }
+
+    /* Section numérotée */
+    .article-section { margin-bottom: 64px; }
+    .section-num {
+      font-family: var(--font-serif); font-size: 13px; font-weight: 400;
+      letter-spacing: 0.1em; color: var(--bordeaux); margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: 30px;
+      line-height: 1.2; color: var(--navy); margin-bottom: 24px;
+    }
+    .section-body {
+      font-family: var(--font-sans); font-size: 17px; font-weight: 400;
+      color: var(--grey); line-height: 1.85;
+    }
+    .section-body p { margin-bottom: 20px; }
+    .section-body p:last-child { margin-bottom: 0; }
+
+    /* Séparateur entre sections */
+    .section-sep { height: 1px; background: #E4E4E2; margin: 64px 0; }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: var(--rule);
+      padding: 8px 0 8px 32px;
+      margin: 40px 0;
+    }
+    .pull-quote p {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: 24px; line-height: 1.45; color: var(--navy);
+    }
+
+    /* Footer note */
+    .article-footer {
+      border-top: var(--rule);
+      padding-top: 48px; margin-top: 80px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+      font-family: var(--font-serif); font-weight: 500; font-size: 15px;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy);
+    }
+
+    /* Related */
+    .related-section {
+      background: var(--grey-bg);
+      padding: 80px;
+      border-top: var(--sep);
+    }
+    .related-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: 28px;
+      color: var(--navy); margin-bottom: 40px;
+    }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .related-card {
+      background: var(--white); padding: 32px; text-decoration: none;
+      display: flex; flex-direction: column; gap: 12px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .related-card:hover { border-left-color: var(--bordeaux); }
+    .related-tag {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--bordeaux);
+    }
+    .related-card-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: 22px;
+      line-height: 1.25; color: var(--navy);
+    }
+    .related-meta { font-family: var(--font-sans); font-size: 12px; color: #999; }
+
+    /* FOOTER GLOBAL */
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; height: 64px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; gap: 0; position: fixed; top: 64px; left: 0; right: 0; background: var(--white); padding: 32px 24px; border-bottom: var(--rule); }
+      .nav-links.open li { border-bottom: var(--sep); }
+      .nav-links.open a { display: block; padding: 16px 0; font-size: 13px; }
+      .nav-burger { display: flex; }
+      .article-header { height: 60vh; margin-top: 64px; }
+      .header-content { padding: 0 24px 40px; }
+      .header-title { font-size: clamp(26px, 7vw, 40px); margin-top: 56px; }
+      .article-body { padding: 48px 24px 80px; }
+      .related-section { padding: 56px 24px; }
+      .related-grid { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px 32px; }
+    }
+  
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer { background: var(--navy); padding: 72px 120px; border-top: var(--rule); position: relative; z-index: 1; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 64px; align-items: start; }
+    .footer-logo { font-family: var(--font-serif); font-weight: 500; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+    .footer-tagline { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .footer-contact-email { margin-top: 16px; }
+    .footer-contact-email a { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact-email a:hover { color: var(--white); }
+    .footer-col-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; display: block; }
+    .footer-nav-col { position: static; background: transparent; border: none; height: auto; display: block; padding: 0; }
+    footer ul.footer-links { list-style: none; padding: 0; margin: 0; display: block; }
+    footer ul.footer-links li { display: block; border: none; }
+    footer ul.footer-links li a { font-family: var(--font-sans); font-size: 13px; color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s; background: transparent; letter-spacing: 0.05em; }
+    footer ul.footer-links li:first-child a { border-top: 1px solid rgba(255,255,255,0.08); }
+    footer ul.footer-links li a:hover { color: var(--white); }
+    .footer-addr-col { display: flex; flex-direction: column; gap: 36px; }
+    .footer-addr-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; display: block; }
+    .footer-addr-value { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.9; }
+    .footer-addr-note { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; margin-top: 6px; font-style: italic; }
+    .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy, .footer-legal { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.5); }
+    @media (max-width: 1024px) {
+      footer { padding: 64px 40px !important; }
+      .footer-inner { grid-template-columns: 1fr 1fr !important; gap: 40px !important; }
+    }
+    @media (max-width: 768px) {
+      footer { padding: 56px 24px !important; }
+      .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
+      .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">Africand Consulting</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../approach.html">Approach</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../team.html">Team</a></li>
+      <li><a href="../insights.html">Insights</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-burger" id="burger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- EN-TÊTE -->
+  <header class="article-header">
+    <div class="header-img"></div>
+    <div class="header-overlay"></div>
+    <div class="header-content">
+      <div class="header-top">
+        <span class="header-tag">Opinion</span>
+        <div class="header-top-right">
+          <span class="header-readtime">6 min read</span>
+          <span class="header-lang">EN</span>
+        </div>
+      </div>
+      <h1 class="header-title">
+        Why West African Agro-Industry<br>
+        Still Can&#8217;t Access DFI Capital
+      </h1>
+      <div class="header-meta">
+        <span class="header-author">Jean &#201;lie N&#8217;Goran, Managing Partner, Africand Consulting</span>
+        <span class="header-date">June 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CORPS -->
+  <article class="article-body">
+
+    <div class="breadcrumb">
+      <a href="../insights.html">&#8592; &nbsp;All Insights</a>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="exec-summary">
+      <p class="exec-label">Executive Summary</p>
+      <p class="exec-text">
+        Despite decades of development finance institution activity in West Africa,
+        the majority of agro-industrial operators in the region remain unable to
+        access DFI capital. The barrier is not appetite. It is preparation.
+        This note identifies the four structural reasons behind the gap
+        and what practitioners must do differently.
+      </p>
+    </div>
+
+    <!-- I -->
+    <div class="article-section">
+      <span class="section-num">I</span>
+      <h2 class="section-title">The Appetite Is Real. The Gap Is Real.</h2>
+      <div class="section-body">
+        <p>
+          Development finance institutions the IFC, AfDB, Proparco, FMO, DEG
+          and their bilateral counterparts have collectively committed to
+          increasing agricultural value chain investment in West Africa.
+          The mandates are there. The capital is allocated. The pipelines are described
+          in annual reports and investor roadshows.
+        </p>
+        <p>
+          And yet, the vast majority of agro-industrial operators in C&#244;te d&#8217;Ivoire,
+          Ghana, Senegal and Burkina Faso cannot access it. Not because they lack ambition.
+          Not because their businesses are unviable. But because the distance between
+          &#8220;investable in principle&#8221; and &#8220;bankable in practice&#8221;
+          is larger than any single operator can cross alone.
+        </p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>&#8220;The distance between investable in principle and bankable in practice is larger than any single operator can cross alone.&#8221;</p>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <!-- II -->
+    <div class="article-section">
+      <span class="section-num">II</span>
+      <h2 class="section-title">Four Structural Barriers</h2>
+      <div class="section-body">
+        <p>
+          <strong>Documentation standards.</strong> DFIs require financial models,
+          environmental and social assessments, legal due diligence packages and audited
+          accounts that conform to international standards. Most West African agro-industrial
+          SMEs produce none of these not because they are poorly run,
+          but because the local advisory infrastructure to produce them at the required
+          standard simply does not exist at accessible cost.
+        </p>
+        <p>
+          <strong>Ticket size mismatch.</strong> The majority of meaningful agro-industrial
+          investments in the region fall between $5m and $30m. Most DFIs operate below
+          $10m only through fund structures or co-investment vehicles, and their internal
+          processing costs make sub-$15m direct deals economically inefficient.
+          The result is a structural gap at the scale where the most transactions live.
+        </p>
+        <p>
+          <strong>Relationship asymmetry.</strong> DFI investment officers rotate on
+          two-to-three year cycles. The institutional knowledge of specific markets,
+          specific crops, specific operators does not accumulate at the lender level.
+          It accumulates with local advisors who are present continuously,
+          and who are rarely in the room when mandates are designed.
+        </p>
+        <p>
+          <strong>Risk perception lag.</strong> DFI credit committees rely on country
+          risk ratings, sector precedent transactions and peer benchmarks.
+          In markets where the precedent transaction set is thin,
+          the absence of comparable deals becomes its own barrier.
+          The first transaction in a new structure is always the hardest to close.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <!-- III -->
+    <div class="article-section">
+      <span class="section-num">III</span>
+      <h2 class="section-title">What Changes the Equation</h2>
+      <div class="section-body">
+        <p>
+          The operators who successfully close DFI transactions share three characteristics.
+          They have prepared their documentation to institutional standards
+          before approaching any lender. They have engaged an advisor with existing
+          DFI relationships and a demonstrated understanding of what each institution
+          will and will not finance. And they have structured their ask
+          to fit the investment mandate of the counterpart not the other way around.
+        </p>
+        <p>
+          This is not complex. But it requires preparation time, advisory support,
+          and a realistic understanding of the process. The transactions that fail
+          are almost always those where an operator has arrived at a DFI
+          with an unstructured ask and no intermediary to translate
+          between the business reality and the investment framework.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <!-- IV -->
+    <div class="article-section">
+      <span class="section-num">IV</span>
+      <h2 class="section-title">The Africand Position</h2>
+      <div class="section-body">
+        <p>
+          We structure agro-industrial mandates to the standard that DFIs expect.
+          We know which institutions are active in which sectors and at which ticket sizes.
+          We have closed transactions across the documentation-to-close lifecycle
+          in C&#244;te d&#8217;Ivoire, Senegal, Ghana and Burkina Faso.
+        </p>
+        <p>
+          The gap between West African agro-industry and development finance capital
+          is not permanent. It is a preparation and intermediation problem.
+          And preparation and intermediation problems have solutions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer note -->
+    <div class="article-footer">
+      <p class="footer-note-logo">Africand Consulting</p>
+      <p class="footer-note-text">
+        This analysis was produced by Africand Consulting financial and strategic
+        advisory for agro-industry in West Africa.<br>
+        <a href="mailto:contact@africand.com">contact@africand.com</a> &nbsp;&#183;&nbsp;
+        <a href="https://www.africand.com">www.africand.com</a>
+      </p>
+    </div>
+
+  </article>
+
+  <!-- RELATED -->
+  <section class="related-section">
+    <h2 class="related-title">Related Notes</h2>
+    <div class="related-grid">
+      <a href="agro-industry-financing-cote-divoire-2026.html" class="related-card">
+        <span class="related-tag">Market Note</span>
+        <p class="related-card-title">Agro-Industry Financing in C&#244;te d&#8217;Ivoire State of Play 2026</p>
+        <span class="related-meta">May 2026 &#183; 5 min read &#183; EN &middot; FR</span>
+      </a>
+      <a href="cashew-processing-gap-financing.html" class="related-card">
+        <span class="related-tag">Sector Note</span>
+        <p class="related-card-title">The Cashew Processing Gap A Financing Perspective</p>
+        <span class="related-meta">April 2026 &#183; 7 min read &#183; EN</span>
+      </a>
+    </div>
+  </section>
+
+    <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">Africand Consulting</p>
+        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
+      </div>
+      <div class="footer-nav-col">
+        <p class="footer-col-label">Navigation</p>
+        <ul class="footer-links">
+          <li><a href="../approach.html">Approach</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../team.html">Team</a></li>
+          <li><a href="../insights.html">Insights</a></li>
+          <li><a href="../careers.html">Careers</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-addr-col">
+        <p class="footer-col-label">Addresses</p>
+        <div class="footer-addr-item">
+          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-value">
+            Cocody Djorobité, CIE Base<br>
+            Corner of Salaï Boua Koffi Konan Street<br>
+            &amp; Bernadette Tahet Street<br>
+            Abidjan, Ivory Coast
+          </p>
+          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+        </div>
+        <div class="footer-addr-item">
+          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-value">
+            XL Building, 6th &amp; 7th Floor<br>
+            Republic Boulevard<br>
+            Plateau, Abidjan, Ivory Coast
+          </p>
+          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-legal">contact@africand.com</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

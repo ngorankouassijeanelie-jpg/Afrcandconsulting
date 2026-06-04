@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Africand Consulting</title>
+  <meta name="description" content="Join Africand Consulting. We work on complex agro-industrial transactions across West Africa and look for exceptional talent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    :root {
+      --white: #FFFFFF; --navy: #0A1628; --bordeaux: #6B1A2A;
+      --grey-bg: #F5F5F3; --grey-txt: #1A1A1A; --grey-light: #6B6B6B;
+      --rule: 1px solid #6B1A2A; --sep: 1px solid #D4D4D2;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', Helvetica Neue, Arial, sans-serif;
+    }
+    body {
+      background: var(--white); color: var(--grey-txt);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 80px; height: 72px;
+      border-bottom: var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--font-serif); font-weight: 500; font-size: 17px;
+      letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 44px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: #3A3A3A; text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-burger span { display: block; width: 22px; height: 1px; background: var(--navy); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 172px 80px 100px;
+      border-bottom: var(--sep);
+      opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+    .page-label {
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--bordeaux); margin-bottom: 40px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .page-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--bordeaux); }
+    .page-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(44px, 6vw, 80px);
+      line-height: 1.05; color: var(--navy); letter-spacing: -0.02em;
+      max-width: 700px;
+    }
+    .page-title em { font-style: italic; font-weight: 300; }
+
+    /* STATEMENT */
+    .statement-bloc {
+      padding: 100px 80px;
+      border-bottom: var(--sep);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .statement-bloc.visible { opacity: 1; transform: translateY(0); }
+    .statement-inner {
+      max-width: 680px;
+      padding-left: 40px; border-left: var(--rule);
+    }
+    .statement-text {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: clamp(22px, 2.8vw, 30px);
+      line-height: 1.55; color: var(--navy);
+    }
+
+    /* WHAT WE LOOK FOR */
+    .criteria-bloc {
+      background: var(--grey-bg);
+      padding: 100px 80px;
+      border-bottom: var(--sep);
+    }
+    .section-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--bordeaux); margin-bottom: 56px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--bordeaux); }
+    .criteria-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    }
+    .criteria-item {
+      padding-right: 64px; border-right: var(--sep);
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .criteria-item:nth-child(2) { padding-left: 64px; }
+    .criteria-item:last-child { border-right: none; padding-right: 0; padding-left: 64px; }
+    .criteria-item.visible { opacity: 1; transform: translateY(0); }
+    .crit-num {
+      display: block; font-family: var(--font-serif); font-size: 13px; font-weight: 400;
+      letter-spacing: 0.1em; color: var(--bordeaux); margin-bottom: 20px;
+    }
+    .crit-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: 26px;
+      line-height: 1.2; color: var(--navy); margin-bottom: 14px;
+    }
+    .crit-body {
+      font-family: var(--font-sans); font-size: 15px; font-weight: 400;
+      color: var(--grey-light); line-height: 1.75;
+    }
+
+    /* OPEN POSITIONS */
+    .positions-bloc {
+      padding: 100px 80px;
+      border-bottom: var(--sep);
+    }
+    .positions-list { margin-top: 0; }
+    .position-item {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 40px;
+      padding: 40px 0; border-bottom: var(--sep);
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      text-decoration: none; color: inherit;
+    }
+    .position-item:first-child { border-top: var(--sep); }
+    .position-item.visible { opacity: 1; transform: translateY(0); }
+    .pos-left { display: flex; flex-direction: column; gap: 8px; }
+    .pos-tag {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--bordeaux);
+    }
+    .pos-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: 28px;
+      color: var(--navy); line-height: 1.2;
+    }
+    .pos-meta {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 400;
+      color: var(--grey-light); display: flex; gap: 24px; margin-top: 4px;
+    }
+    .pos-meta span::before { content: '— '; }
+    .pos-meta span:first-child::before { content: ''; }
+    .pos-arrow {
+      font-size: 20px; color: var(--bordeaux);
+      transition: transform 0.2s ease;
+    }
+    .position-item:hover .pos-arrow { transform: translateX(6px); }
+    .position-item:hover .pos-title { color: var(--bordeaux); }
+    .pos-title { transition: color 0.2s; }
+
+    /* SPECULATIVE */
+    .speculative-bloc {
+      padding: 80px 80px;
+      background: var(--navy);
+      border-top: var(--rule);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .speculative-bloc.visible { opacity: 1; transform: translateY(0); }
+    .spec-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 32px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .spec-label::before { content: ''; display: block; width: 24px; height: 1px; background: rgba(255,255,255,0.4); }
+    .spec-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(28px, 3.5vw, 44px);
+      color: var(--white); line-height: 1.15; margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .spec-title em { font-style: italic; font-weight: 300; }
+    .spec-body {
+      font-family: var(--font-sans); font-size: 15px; font-weight: 400;
+      color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 480px; margin-bottom: 40px;
+    }
+    .spec-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+    .spec-link:hover { border-color: var(--bordeaux); }
+    .arrow { transition: transform 0.2s; }
+    .spec-link:hover .arrow { transform: translateX(4px); }
+
+            
+
+
+
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      nav { padding: 0 40px; }
+      .page-header { padding: 140px 40px 80px; }
+      .statement-bloc { padding: 80px 40px; }
+      .criteria-bloc { padding: 80px 40px; }
+      .criteria-grid { grid-template-columns: 1fr; gap: 0; }
+      .criteria-item, .criteria-item:nth-child(2), .criteria-item:last-child {
+        padding: 40px 0; border-right: none; border-bottom: var(--sep);
+      }
+      .criteria-item:last-child { border-bottom: none; }
+      .positions-bloc { padding: 80px 40px; }
+      .speculative-bloc { padding: 72px 40px; }
+      footer { padding: 56px 40px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; height: 64px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; gap: 0;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--white); padding: 32px 24px; border-bottom: var(--rule);
+      }
+      .nav-links.open li { border-bottom: var(--sep); }
+      .nav-links.open a { display: block; padding: 16px 0; font-size: 13px; }
+      .nav-burger { display: flex; }
+      .page-header { padding: 120px 24px 64px; }
+      .statement-bloc { padding: 64px 24px; }
+      .criteria-bloc { padding: 64px 24px; }
+      .positions-bloc { padding: 64px 24px; }
+      .position-item { grid-template-columns: 1fr; gap: 16px; }
+      .pos-meta { flex-direction: column; gap: 4px; }
+      .speculative-bloc { padding: 64px 24px; }
+      footer { padding: 48px 24px 32px; }
+    }
+  
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer { background: var(--navy); padding: 72px 120px; border-top: var(--rule); position: relative; z-index: 1; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 64px; align-items: start; }
+    .footer-logo { font-family: var(--font-serif); font-weight: 500; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+    .footer-tagline { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .footer-contact-email { margin-top: 16px; }
+    .footer-contact-email a { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact-email a:hover { color: var(--white); }
+    .footer-col-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; display: block; }
+    .footer-nav-col { position: static; background: transparent; border: none; height: auto; display: block; padding: 0; }
+    footer ul.footer-links { list-style: none; padding: 0; margin: 0; display: block; }
+    footer ul.footer-links li { display: block; border: none; }
+    footer ul.footer-links li a { font-family: var(--font-sans); font-size: 13px; color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s; background: transparent; letter-spacing: 0.05em; }
+    footer ul.footer-links li:first-child a { border-top: 1px solid rgba(255,255,255,0.08); }
+    footer ul.footer-links li a:hover { color: var(--white); }
+    .footer-addr-col { display: flex; flex-direction: column; gap: 36px; }
+    .footer-addr-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; display: block; }
+    .footer-addr-value { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.9; }
+    .footer-addr-note { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; margin-top: 6px; font-style: italic; }
+    .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy, .footer-legal { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.5); }
+    @media (max-width: 1024px) {
+      footer { padding: 64px 40px !important; }
+      .footer-inner { grid-template-columns: 1fr 1fr !important; gap: 40px !important; }
+    }
+    @media (max-width: 768px) {
+      footer { padding: 56px 24px !important; }
+      .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
+      .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Africand</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="approach.html">Approach</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="careers.html" class="active">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <p class="page-label">Careers</p>
+    <h1 class="page-title">
+      Build something<br>
+      <em>that matters.</em>
+    </h1>
+  </header>
+
+  <!-- STATEMENT -->
+  <section class="statement-bloc" id="stmtEl">
+    <div class="statement-inner">
+      <p class="statement-text">
+        We work at the intersection of finance, agriculture, and West African economic development.
+        The problems are hard. The impact is real.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT WE LOOK FOR -->
+  <section class="criteria-bloc">
+    <p class="section-label">What We Look For</p>
+    <div class="criteria-grid">
+      <div class="criteria-item" id="crit1">
+        <span class="crit-num">I</span>
+        <h3 class="crit-title">Analytical Rigour</h3>
+        <p class="crit-body">You build financial models from first principles and stress-test assumptions before presenting conclusions.</p>
+      </div>
+      <div class="criteria-item" id="crit2">
+        <span class="crit-num">II</span>
+        <h3 class="crit-title">Sector Conviction</h3>
+        <p class="crit-body">You understand why agro-industry financing in West Africa is structurally underserved, and you want to fix it.</p>
+      </div>
+      <div class="criteria-item" id="crit3">
+        <span class="crit-num">III</span>
+        <h3 class="crit-title">Execution Focus</h3>
+        <p class="crit-body">Advisory work here closes transactions. You are comfortable owning deliverables end-to-end, from information memorandum to lender Q&amp;A.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN POSITIONS -->
+  <section class="positions-bloc">
+    <p class="section-label">Open Positions</p>
+    <div class="positions-list">
+
+      <a href="careers/analyst-financial-structuring.html" class="position-item" id="pos1">
+        <div class="pos-left">
+          <span class="pos-tag">Advisory</span>
+          <h3 class="pos-title">Analyst, Financial Structuring</h3>
+          <div class="pos-meta">
+            <span>Abidjan, Côte d'Ivoire</span>
+            <span>Full-time</span>
+            <span>Junior · 0–3 years</span>
+          </div>
+        </div>
+        <span class="pos-arrow">&#8594;</span>
+      </a>
+
+      <a href="careers/associate-transaction-advisory.html" class="position-item" id="pos2">
+        <div class="pos-left">
+          <span class="pos-tag">Advisory</span>
+          <h3 class="pos-title">Associate, Transaction Advisory</h3>
+          <div class="pos-meta">
+            <span>Abidjan, Côte d'Ivoire</span>
+            <span>Full-time</span>
+            <span>Mid-level · 3–6 years</span>
+          </div>
+        </div>
+        <span class="pos-arrow">&#8594;</span>
+      </a>
+
+      <a href="careers/sector-intelligence-analyst.html" class="position-item" id="pos3">
+        <div class="pos-left">
+          <span class="pos-tag">Research</span>
+          <h3 class="pos-title">Sector Intelligence Analyst</h3>
+          <div class="pos-meta">
+            <span>Abidjan, Côte d'Ivoire</span>
+            <span>Full-time</span>
+            <span>Junior · 0–3 years</span>
+          </div>
+        </div>
+        <span class="pos-arrow">&#8594;</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SPECULATIVE APPLICATION -->
+  <section class="speculative-bloc" id="specEl">
+    <p class="spec-label">Speculative Application</p>
+    <h2 class="spec-title">
+      Don't see your role?<br>
+      <em>Write to us anyway.</em>
+    </h2>
+    <p class="spec-body">
+      We are a small team and we build selectively. If you bring exceptional skills in financial modelling, DFI processes, or West African agricultural markets, we want to hear from you.
+    </p>
+    <a href="contact.html" class="spec-link">
+      Send a Speculative Application &nbsp;<span class="arrow">&#8594;</span>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+    <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">Africand Consulting</p>
+        <p class="footer-tagline">Financial &amp; Strategic Advisory · Abidjan</p>
+        <p class="footer-contact-email"><a href="mailto:contact@africand.com">contact@africand.com</a></p>
+      </div>
+      <div class="footer-nav-col">
+        <p class="footer-col-label">Navigation</p>
+        <ul class="footer-links">
+          <li><a href="approach.html">Approach</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-addr-col">
+        <p class="footer-col-label">Addresses</p>
+        <div class="footer-addr-item">
+          <p class="footer-addr-label">Operational Headquarters</p>
+          <p class="footer-addr-value">
+            Cocody Djorobité, CIE Base<br>
+            Corner of Salaï Boua Koffi Konan Street<br>
+            &amp; Bernadette Tahet Street<br>
+            Abidjan, Ivory Coast
+          </p>
+          <p class="footer-addr-note">Project coordination and advisory activities.</p>
+        </div>
+        <div class="footer-addr-item">
+          <p class="footer-addr-label">Institutional Address</p>
+          <p class="footer-addr-value">
+            XL Building, 6th &amp; 7th Floor<br>
+            Republic Boulevard<br>
+            Plateau, Abidjan, Ivory Coast
+          </p>
+          <p class="footer-addr-note">Institutional and commercial correspondence.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Africand Consulting. All rights reserved.</p>
+      <p class="footer-legal">contact@africand.com</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    var reveals = [
+      document.getElementById('stmtEl'),
+      document.getElementById('crit1'),
+      document.getElementById('crit2'),
+      document.getElementById('crit3'),
+      document.getElementById('pos1'),
+      document.getElementById('pos2'),
+      document.getElementById('pos3'),
+      document.getElementById('specEl')
+    ];
+
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e, i) {
+        if (e.isIntersecting) {
+          setTimeout(function() { e.target.classList.add('visible'); }, i * 100);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(function(el) { if (el) obs.observe(el); });
+  </script>
+
+</body>
+</html>

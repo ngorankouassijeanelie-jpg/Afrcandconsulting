@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Africand Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    :root {
+      --white:    #FFFFFF;
+      --navy:     #0A1628;
+      --bordeaux: #6B1A2A;
+      --grey-bg:  #F5F5F3;
+      --grey-txt: #1A1A1A;
+      --rule:     1px solid #6B1A2A;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Inter', Helvetica Neue, Arial, sans-serif;
+    }
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* NAV — white on navy */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px; height: 72px;
+      border-bottom: var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--font-serif); font-weight: 500; font-size: 20px;
+      letter-spacing: 0.18em; color: var(--white); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 48px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-burger span { display: block; width: 22px; height: 1px; background: var(--white); }
+
+    /* MAIN LAYOUT */
+    .contact-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+    }
+
+    /* LEFT — headline + coordinates */
+    .contact-left {
+      padding: 120px 80px 120px 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+
+    .contact-headline {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(40px, 4.5vw, 64px); line-height: 1.12;
+      color: var(--white); letter-spacing: -0.01em;
+      text-align: left;
+    }
+    .contact-headline em { font-style: italic; }
+
+    .contact-coordinates {
+      margin-top: auto;
+      padding-top: 80px;
+    }
+
+    .coord-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 24px;
+    }
+
+    .coord-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .coord-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    .coord-key {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .coord-value {
+      font-family: var(--font-sans); font-size: 14px; font-weight: 400;
+      color: rgba(255,255,255,0.95); line-height: 1.6;
+    }
+
+    .coord-value a {
+      color: rgba(255,255,255,0.95);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .coord-value a:hover { color: var(--white); }
+    .coord-note {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      color: rgba(255,255,255,0.38); line-height: 1.5; margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* RIGHT — form */
+    .contact-right {
+      padding: 120px 120px 120px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .form-label-top {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 48px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .form-label-top::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--bordeaux);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .form-field {
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: border-color 0.2s;
+    }
+    .form-field:first-of-type { border-top: 1px solid rgba(255,255,255,0.15); }
+    .form-field:focus-within { border-color: rgba(255,255,255,0.8); }
+
+    .form-field label {
+      display: block;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      padding: 20px 0 0;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      display: block; width: 100%;
+      background: transparent; border: none; outline: none;
+      font-family: var(--font-sans); font-size: 16px; font-weight: 400;
+      color: var(--white); line-height: 1.5;
+      padding: 8px 0 20px;
+      caret-color: var(--bordeaux);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(255,255,255,0.55);
+    }
+
+    .form-field textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .form-submit {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--white);
+      padding: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 1; }
+    .btn-submit:hover .btn-arrow { transform: translateX(4px); }
+
+    .btn-line {
+      display: block; width: 40px; height: 1px; background: var(--bordeaux);
+      transition: width 0.3s ease;
+    }
+    .btn-submit:hover .btn-line { width: 56px; }
+
+    .btn-arrow { transition: transform 0.2s; font-size: 14px; }
+
+    .form-note {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 200px;
+      text-align: right;
+    }
+
+    /* SUCCESS STATE */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .form-success.visible { display: block; }
+    .success-mark {
+      font-family: var(--font-serif); font-size: 48px; color: var(--bordeaux);
+      margin-bottom: 24px;
+    }
+    .success-text {
+      font-family: var(--font-serif); font-weight: 400; font-size: 24px;
+      color: var(--white); line-height: 1.4;
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1024px) {
+      nav { padding: 0 40px; }
+      .contact-page { grid-template-columns: 1fr; }
+      .contact-left {
+        padding: 120px 40px 64px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .contact-right { padding: 64px 40px 80px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; height: 64px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; gap: 0;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--navy); padding: 32px 24px;
+        border-bottom: var(--rule);
+      }
+      .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .nav-links.open a { display: block; padding: 16px 0; font-size: 13px; color: rgba(255,255,255,0.7); }
+      .nav-burger { display: flex; }
+      .contact-left { padding: 100px 24px 56px; }
+      .contact-coordinates { padding-top: 56px; }
+      .contact-right { padding: 48px 24px 72px; }
+      .form-submit { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .form-note { text-align: left; }
+    }
+  
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer { background: var(--navy); padding: 72px 120px; border-top: var(--rule); position: relative; z-index: 1; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 64px; align-items: start; }
+    .footer-logo { font-family: var(--font-serif); font-weight: 500; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+    .footer-tagline { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .footer-contact-email { margin-top: 16px; }
+    .footer-contact-email a { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact-email a:hover { color: var(--white); }
+    .footer-col-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; display: block; }
+    .footer-nav-col { position: static; background: transparent; border: none; height: auto; display: block; padding: 0; }
+    footer ul.footer-links { list-style: none; padding: 0; margin: 0; display: block; }
+    footer ul.footer-links li { display: block; border: none; }
+    footer ul.footer-links li a { font-family: var(--font-sans); font-size: 13px; color: rgba(255,255,255,0.8); text-decoration: none; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s; background: transparent; letter-spacing: 0.05em; }
+    footer ul.footer-links li:first-child a { border-top: 1px solid rgba(255,255,255,0.08); }
+    footer ul.footer-links li a:hover { color: var(--white); }
+    .footer-addr-col { display: flex; flex-direction: column; gap: 36px; }
+    .footer-addr-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; display: block; }
+    .footer-addr-value { font-family: var(--font-sans); font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.9; }
+    .footer-addr-note { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; margin-top: 6px; font-style: italic; }
+    .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy, .footer-legal { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.5); }
+    @media (max-width: 1024px) {
+      footer { padding: 64px 40px !important; }
+      .footer-inner { grid-template-columns: 1fr 1fr !important; gap: 40px !important; }
+    }
+    @media (max-width: 768px) {
+      footer { padding: 56px 24px !important; }
+      .footer-inner { grid-template-columns: 1fr !important; gap: 36px !important; }
+      .footer-bottom { flex-direction: column !important; gap: 8px !important; margin-top: 40px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Africand</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="approach.html">Approach</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="contact-page">
+
+    <!-- LEFT -->
+    <div class="contact-left">
+      <h1 class="contact-headline">
+        Let's talk about<br>
+        <em>your transaction.</em>
+      </h1>
+      <div class="contact-coordinates">
+        <p class="coord-label">Coordinates</p>
+
+        <div class="coord-item">
+          <span class="coord-key">Email</span>
+          <span class="coord-value">
+            <a href="mailto:contact@africand.com">contact@africand.com</a>
+          </span>
+        </div>
+
+        <div class="coord-item">
+          <span class="coord-key">Operational Headquarters</span>
+          <span class="coord-value">
+            Cocody Djorobité, CIE Base<br>
+            Corner of Salaï Boua Koffi Konan Street<br>
+            &amp; Bernadette Tahet Street<br>
+            Abidjan, Ivory Coast
+          </span>
+          <span class="coord-note">Project coordination and advisory activities.</span>
+        </div>
+
+        <div class="coord-item">
+          <span class="coord-key">Institutional Address</span>
+          <span class="coord-value">
+            XL Building, 6th &amp; 7th Floor<br>
+            Republic Boulevard<br>
+            Plateau, Abidjan, Ivory Coast
+          </span>
+          <span class="coord-note">Institutional, administrative and commercial correspondence.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="contact-right">
+      <p class="form-label-top">Send a Message</p>
+
+      <form class="contact-form" id="contactForm" novalidate>
+
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" />
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" />
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Briefly describe your mandate or enquiry."></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">
+            <span class="btn-line"></span>
+            Send
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="form-note">
+            We respond to all serious enquiries within 48 hours.
+          </p>
+        </div>
+
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <p class="success-mark">—</p>
+        <p class="success-text">
+          Message received.<br>
+          <em>We will be in touch.</em>
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) return;
+      this.style.display = 'none';
+      document.getElementById('formSuccess').classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>

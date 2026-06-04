@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C — Hero Typographique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:    #FFFFFF;
+      --navy:     #0A1628;
+      --bordeaux: #6B1A2A;
+      --grey-bg:  #F5F5F3;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Inter', sans-serif;
+    }
+    body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; background: var(--white); }
+
+    /* BADGE */
+    .option-badge {
+      position: fixed; top: 20px; right: 20px; z-index: 999;
+      background: var(--bordeaux); color: #fff;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 16px;
+    }
+    .option-nav {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 999; display: flex; gap: 12px;
+    }
+    .option-nav a {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+      padding: 10px 20px; border: 1px solid #D4D4D2; color: #6B6B6B;
+      background: var(--white); transition: all 0.2s;
+    }
+    .option-nav a:hover, .option-nav a.active {
+      background: var(--bordeaux); border-color: var(--bordeaux); color: #fff;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 80px; height: 72px;
+      border-bottom: 1px solid #6B1A2A;
+    }
+    .nav-logo {
+      font-family: var(--font-serif); font-weight: 500; font-size: 17px;
+      letter-spacing: 0.22em; color: var(--navy); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 44px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.13em; text-transform: uppercase; color: #3A3A3A; text-decoration: none;
+    }
+
+    /* ── SECTION 1 — HERO 100% TYPOGRAPHIQUE ── */
+    .hero {
+      min-height: 100vh;
+      padding: calc(72px + 160px) 80px 160px;
+      background: var(--white);
+      display: flex; align-items: flex-end;
+      position: relative;
+    }
+
+    /* Numéro décoratif — très discret */
+    .hero-counter {
+      position: absolute;
+      top: calc(72px + 48px); right: 80px;
+      font-family: var(--font-serif); font-weight: 300;
+      font-size: 160px; line-height: 1;
+      color: var(--grey-bg);
+      letter-spacing: -0.04em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px; position: relative; z-index: 1;
+      opacity: 0; animation: fadeUp 1s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--bordeaux); margin-bottom: 40px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--bordeaux);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(56px, 7.5vw, 100px);
+      line-height: 1.04; color: var(--navy);
+      letter-spacing: -0.02em; margin-bottom: 40px;
+    }
+    .hero-title em { font-style: italic; font-weight: 300; }
+
+    .hero-sub {
+      font-family: var(--font-sans); font-size: 18px; font-weight: 400;
+      color: #6B6B6B; line-height: 1.65;
+      max-width: 540px; margin-bottom: 60px;
+    }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bordeaux); text-decoration: none;
+      border-bottom: 1px solid var(--bordeaux); padding-bottom: 3px;
+    }
+
+    /* ── SECTION 2 — IMAGE PLEIN LARGEUR ── */
+    .image-section {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      overflow: hidden;
+    }
+
+    .img-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1800&q=85');
+      background-size: cover;
+      background-position: center 35%;
+      /* Désaturé froid */
+      filter: saturate(0.12) brightness(0.75) contrast(1.08);
+      transform: scale(1.03);
+      transition: transform 12s ease;
+    }
+    .img-bg.loaded { transform: scale(1); }
+
+    /* Overlay progressif — texte lisible */
+    .img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(10, 22, 40, 0.62) 0%,
+        rgba(10, 22, 40, 0.18) 55%,
+        rgba(10, 22, 40, 0.10) 100%
+      );
+    }
+
+    /* Texte sur l'image */
+    .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 48px 80px;
+      background: linear-gradient(to top, rgba(10,22,40,0.55) 0%, transparent 100%);
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+
+    .img-caption-text {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: 26px; line-height: 1.4; color: rgba(255,255,255,0.92);
+      max-width: 560px;
+    }
+
+    .img-caption-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      align-self: flex-end; padding-bottom: 4px;
+    }
+
+    /* ── SECTION 3 — MARCHÉ ── */
+    .market-section {
+      background: var(--white); padding: 100px 80px;
+      border-top: 1px solid #D4D4D2;
+      display: grid; grid-template-columns: 280px 1fr; gap: 80px;
+    }
+    .market-label {
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #aaa; padding-top: 6px;
+    }
+    .market-quote {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: 28px; line-height: 1.5; color: var(--navy);
+      padding-left: 40px; border-left: 1px solid var(--bordeaux);
+    }
+
+    /* ── SECTION 4 — VALEURS ── */
+    .values-section {
+      background: var(--grey-bg); padding: 80px 80px;
+      border-top: 1px solid #D4D4D2;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .val-col { padding-right: 56px; border-right: 1px solid #D4D4D2; }
+    .val-col:nth-child(2) { padding-left: 56px; }
+    .val-col:last-child { border-right: none; padding-right: 0; padding-left: 56px; }
+    .val-num { display: block; font-family: var(--font-serif); font-size: 13px; color: var(--bordeaux); margin-bottom: 18px; }
+    .val-title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; color: var(--navy); margin-bottom: 14px; }
+    .val-body { font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: #6B6B6B; line-height: 1.75; }
+
+    /* ── SECTION 5 — RÉFÉRENCE ── */
+    .ref-section {
+      background: var(--white); padding: 64px 80px;
+      border-top: 1px solid #D4D4D2; border-bottom: 1px solid #D4D4D2;
+      display: flex; align-items: center; gap: 40px;
+    }
+    .ref-label {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--bordeaux); white-space: nowrap; flex-shrink: 0;
+    }
+    .ref-line { width: 32px; height: 1px; background: var(--bordeaux); flex-shrink: 0; }
+    .ref-text {
+      font-family: var(--font-serif); font-weight: 400; font-size: 20px;
+      color: var(--navy); line-height: 1.4;
+    }
+    .ref-text em { font-style: italic; }
+
+    /* ── SECTION 6 — CTA FINAL ── */
+    .cta-section {
+      background: var(--navy); padding: 100px 80px;
+      border-top: 1px solid var(--bordeaux);
+    }
+    .cta-title {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 58px);
+      line-height: 1.12; color: var(--white);
+      max-width: 640px; margin-bottom: 52px;
+    }
+    .cta-title em { font-style: italic; font-weight: 300; }
+    .cta-row { display: flex; align-items: center; gap: 48px; }
+    .cta-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+    .cta-link:hover { border-color: var(--bordeaux); }
+    .cta-email { font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.5); }
+
+    /* SPEC */
+    .spec-panel { background: #fff; padding: 64px 80px; border-top: 1px solid #D4D4D2; }
+    .spec-title {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--bordeaux); margin-bottom: 32px;
+    }
+    .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+    .spec-key { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #999; margin-bottom: 8px; }
+    .spec-val { font-family: var(--font-serif); font-weight: 400; font-size: 17px; color: var(--navy); line-height: 1.4; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="option-badge">Option C — Typographique + Image §2</div>
+  <div class="option-nav">
+    <a href="option-a.html">A — Plein Écran</a>
+    <a href="option-b.html">B — Split Screen</a>
+    <a href="option-c.html" class="active">C — Typographique</a>
+    <a href="index.html" style="border-color:#D4D4D2;color:#6B6B6B;">← Retour</a>
+  </div>
+
+  <nav>
+    <a href="#" class="nav-logo">Africand Consulting</a>
+    <ul class="nav-links">
+      <li><a href="#">Approach</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Insights</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- §1 — HERO TYPOGRAPHIQUE -->
+  <section class="hero">
+    <div class="hero-counter" aria-hidden="true">01</div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Financial &amp; Strategic Advisory</p>
+      <h1 class="hero-title">
+        West Africa<br>
+        Agro-Industry.<br>
+        <em>Structured.<br>Financed. Closed.</em>
+      </h1>
+      <p class="hero-sub">
+        We take agro-industrial transactions
+        from feasibility through to closing.
+      </p>
+      <a href="#" class="hero-cta">Engage Us &nbsp;&#8594;</a>
+    </div>
+  </section>
+
+  <!-- §2 — IMAGE PLEIN LARGEUR -->
+  <div class="image-section">
+    <div class="img-bg" id="imgBg"></div>
+    <div class="img-overlay"></div>
+    <div class="img-caption">
+      <p class="img-caption-text">
+        &#8220;The capital exists.<br>
+        The projects exist.&#8221;
+      </p>
+      <p class="img-caption-label">West Africa Agro-Industry</p>
+    </div>
+  </div>
+
+  <!-- §3 — MARCHÉ -->
+  <section class="market-section">
+    <p class="market-label">The Market</p>
+    <p class="market-quote">
+      What is missing &#8212; the bridge between the two.
+    </p>
+  </section>
+
+  <!-- §4 — VALEURS -->
+  <section class="values-section">
+    <div class="val-col">
+      <span class="val-num">I</span>
+      <h3 class="val-title">Financial Structuring</h3>
+      <p class="val-body">DFI-standard files that international lenders actually fund.</p>
+    </div>
+    <div class="val-col">
+      <span class="val-num">II</span>
+      <h3 class="val-title">Financing Advisory</h3>
+      <p class="val-body">From lender identification through to signature.</p>
+    </div>
+    <div class="val-col">
+      <span class="val-num">III</span>
+      <h3 class="val-title">Sector Intelligence</h3>
+      <p class="val-body">Proprietary analysis on West African agro-industry financing.</p>
+    </div>
+  </section>
+
+  <!-- §5 — RÉFÉRENCE -->
+  <section class="ref-section">
+    <span class="ref-label">Active Mandate</span>
+    <span class="ref-line"></span>
+    <p class="ref-text">
+      Active mandate &#8212; <em>USCAB</em> &#8212;
+      22 cashew cooperatives &#8212; C&#244;te d&#8217;Ivoire
+    </p>
+  </section>
+
+  <!-- §6 — CTA -->
+  <section class="cta-section">
+    <h2 class="cta-title">
+      Ready to structure<br>
+      <em>your transaction?</em>
+    </h2>
+    <div class="cta-row">
+      <a href="#" class="cta-link">Contact Us &nbsp;&#8594;</a>
+      <span class="cta-email">contact@africand.com</span>
+    </div>
+  </section>
+
+  <!-- SPEC -->
+  <div class="spec-panel">
+    <p class="spec-title">Spécifications Techniques — Option C</p>
+    <div class="spec-grid">
+      <div>
+        <p class="spec-key">Hero</p>
+        <p class="spec-val">100% typographique — blanc pur — zéro image — padding 160px</p>
+      </div>
+      <div>
+        <p class="spec-key">Image §2</p>
+        <p class="spec-val">100vw × 70vh — désaturé froid — overlay latéral navy 60%</p>
+      </div>
+      <div>
+        <p class="spec-key">Titre</p>
+        <p class="spec-val">Cormorant Garamond 100px — bleu nuit — aligné gauche</p>
+      </div>
+      <div>
+        <p class="spec-key">Framer</p>
+        <p class="spec-val">Niveau — Facile<br>Option la plus premium visuellement</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', function() {
+      document.getElementById('imgBg').classList.add('loaded');
+    });
+  </script>
+</body>
+</html>
